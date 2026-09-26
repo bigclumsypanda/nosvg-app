@@ -5,7 +5,7 @@
 <h1 align="center">NoSVG</h1>
 
 <p align="center">
-  A desktop, AI-first SVG asset editor for Windows, macOS and Linux.<br>
+  A desktop, AI-first SVG generator and editor for Windows, macOS and Linux.<br>
   Free to download and use.
 </p>
 
@@ -32,10 +32,18 @@ the SVG it needs to.
 - **Every change is reversible** — AI edits, drawing and layer changes all go through Undo/Redo.
 - **Packs and frames** — one portable `.nosvg` project file holds several independent
   workspaces with named frames, autosave and crash recovery.
+- **Project files** — pictures (PNG, JPEG, WebP, GIF, SVG) and documents (PDF, TXT,
+  Markdown, CSV, JSON) are kept inside the project; the agent reads, places and
+  mentions them.
 - **Drawing mode** — sketch over a frame with pens, brushes, shapes and text.
 - **Bring your own AI** — OpenAI, Anthropic, Google, a ChatGPT subscription, any
   OpenAI-compatible endpoint or a model running locally on your machine.
-- **MCP mode** — expose the editor's tools to external MCP clients.
+- **MCP mode** — expose the editor's tools to external MCP clients such as Claude Code
+  or Codex, and exchange project files with them.
+- **Project MCP servers** — connect a project to remote MCP servers (an image generator,
+  for example); their tools work in the chat and the files they return land in the project.
+- **Assisted vectorization (experimental)** — trace a raster picture into editable,
+  layered artwork; switch it on in Settings → Experimental.
 - **Export** — SVG, PNG and layered formats (Photoshop PSD, OpenRaster, Aseprite).
 - **Safe by design** — imported SVG never runs scripts; credentials are kept in
   the system's secure storage.
@@ -44,13 +52,16 @@ the SVG it needs to.
 
 Get the latest version from the [Releases page](https://github.com/bigclumsypanda/nosvg-app/releases).
 
-| System                    | File                             |
-| ------------------------- | -------------------------------- |
-| Windows 10 / 11           | `NoSVG_<version>_x64-setup.exe`  |
-| macOS (Apple Silicon)     | `NoSVG_<version>_aarch64.dmg`    |
-| Linux — any distribution  | `NoSVG_<version>_amd64.AppImage` |
-| Linux — Debian / Ubuntu   | `NoSVG_<version>_amd64.deb`      |
-| Linux — Fedora / openSUSE | `NoSVG-<version>-1.x86_64.rpm`   |
+NoSVG is in beta: versions are plain numbers (for example `0.1.0`) and every
+beta file carries `Beta` in its name.
+
+| System                    | File                                  |
+| ------------------------- | ------------------------------------- |
+| Windows 10 / 11           | `NoSVG_<version>_Beta_x64-setup.exe`  |
+| macOS (Apple Silicon)     | `NoSVG_<version>_Beta_aarch64.dmg`    |
+| Linux — any distribution  | `NoSVG_<version>_Beta_amd64.AppImage` |
+| Linux — Debian / Ubuntu   | `NoSVG_<version>_Beta_amd64.deb`      |
+| Linux — Fedora / openSUSE | `NoSVG_<version>_Beta_x86_64.rpm`     |
 
 ## Installation
 
@@ -60,7 +71,7 @@ this is expected.
 
 ### Windows
 
-1. Run `NoSVG_<version>_x64-setup.exe`.
+1. Run `NoSVG_<version>_Beta_x64-setup.exe`.
 2. If Windows SmartScreen shows "Windows protected your PC", click
    **More info → Run anyway**.
 
@@ -98,7 +109,7 @@ sudo apt install ./NoSVG_*_amd64.deb
 Fedora / openSUSE:
 
 ```bash
-sudo dnf install ./NoSVG-*.x86_64.rpm
+sudo dnf install ./NoSVG_*_x86_64.rpm
 ```
 
 NoSVG needs WebKitGTK 4.1, available on Ubuntu 22.04, Debian 12, Fedora 36 and newer.
@@ -109,11 +120,23 @@ Every release includes a `SHA256SUMS` file. To check a file you downloaded:
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS   # Linux
-shasum -a 256 NoSVG_<version>_aarch64.dmg       # macOS: compare with SHA256SUMS
+shasum -a 256 NoSVG_<version>_Beta_aarch64.dmg  # macOS: compare with SHA256SUMS
 ```
 
 On Windows (PowerShell), compare the output of
-`Get-FileHash NoSVG_<version>_x64-setup.exe` with the matching line in `SHA256SUMS`.
+`Get-FileHash NoSVG_<version>_Beta_x64-setup.exe` with the matching line in `SHA256SUMS`.
+
+### Updates
+
+NoSVG keeps itself up to date. It checks for new versions in the background,
+downloads them, and offers to restart into the new version with a button in the
+title bar; nothing is installed until you click it, and you are asked about
+unsaved work first. Every update is checked against NoSVG's signing key before
+it is installed.
+
+Turn automatic updates off, or check for a new version by hand, in
+**About → Updates**. On Linux the AppImage updates itself in place, while the
+`.deb` and `.rpm` packages ask for your administrator password.
 
 ## Getting started
 
