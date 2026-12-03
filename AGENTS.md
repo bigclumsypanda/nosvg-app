@@ -140,5 +140,6 @@ nosvg/
 ├─ docs/architecture/          # one page per subsystem
 ├─ scripts/                    # quality gates, notices, release helpers
 ├─ fixtures/                   # rendering fixtures
+├─ site/                       # landing page, no build: www/ is served by GitHub Pages (pages.yml, on push to site/www), preview.mjs serves it under /nosvg-app/
 └─ .agents/skills/, .claude/skills/   # project skills, the same set in both
 ```

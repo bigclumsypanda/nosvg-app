@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en-US" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>NoSVG: describe it, get a layered SVG. Free AI-first SVG editor</title>
+    <meta
+      name="description"
+      content="NoSVG is a free, open-source desktop app for Windows, macOS and Linux. An AI agent draws SVG assets in named layers, edits only the part you ask about, and gives every part controls you can tune by hand."
+    />
+    <link rel="canonical" href="https://bigclumsypanda.github.io/nosvg-app/" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11131c" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NoSVG" />
+    <meta property="og:title" content="NoSVG: describe it, get a layered SVG" />
+    <meta
+      property="og:description"
+      content="A free, open-source desktop SVG editor where an AI agent draws in named layers and edits only the part you ask about."
+    />
+    <meta property="og:url" content="https://bigclumsypanda.github.io/nosvg-app/" />
+    <meta
+      property="og:image"
+      content="https://bigclumsypanda.github.io/nosvg-app/assets/social-512.png"
+    />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta
+      property="og:image:alt"
+      content="The NoSVG app icon: a white pen nib on a blue rounded square"
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="assets/logo-256.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/Geist-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script type="module" src="assets/site.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "NoSVG",
+        "description": "A desktop, AI-first SVG generator and editor. An AI agent draws vector assets in named layers, edits them through targeted tools, and gives every part adjustable controls.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Windows 10, Windows 11, macOS (Apple Silicon), Linux",
+        "url": "https://bigclumsypanda.github.io/nosvg-app/",
+        "downloadUrl": "https://github.com/bigclumsypanda/nosvg-app/releases/latest",
+        "image": "https://bigclumsypanda.github.io/nosvg-app/assets/social-512.png",
+        "license": "https://opensource.org/license/mit",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Andrii Plaksin" }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="#top" aria-label="NoSVG, back to top">
+          <img src="assets/logo-256.png" width="32" height="32" alt="" />
+          <span>NoSVG</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="#edit">How it edits</a></li>
+            <li><a href="#controls">Controls</a></li>
+            <li><a href="#mcp">MCP mode</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="https://github.com/bigclumsypanda/nosvg-app">GitHub</a></li>
+          </ul>
+        </nav>
+        <a class="button button-small" href="#download">Download</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="badge">
+              <span class="badge-dot" aria-hidden="true"></span> Free and open source
+              <span data-version>· Beta</span>
+            </p>
+            <h1 id="hero-title">Describe it, get a layered&nbsp;SVG.</h1>
+            <p class="lead">
+              NoSVG is a desktop editor where an AI agent draws vector assets in named layers,
+              changes only the part you ask about, and leaves every part with controls you can tune
+              by hand.
+            </p>
+            <div class="cta-row">
+              <a
+                class="button button-primary"
+                href="https://github.com/bigclumsypanda/nosvg-app/releases/latest"
+                data-dl-primary
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 4 L12 15 M7 10 L12 15 L17 10 M5 20 L19 20" />
+                </svg>
+                <span data-dl-label>Download NoSVG</span>
+              </a>
+              <a class="button button-ghost" href="https://github.com/bigclumsypanda/nosvg-app">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M12 3.5 L14.6 8.8 L20.4 9.6 L16.2 13.7 L17.2 19.5 L12 16.8 L6.8 19.5 L7.8 13.7 L3.6 9.6 L9.4 8.8 Z"
+                  />
+                </svg>
+                <span>Star on GitHub</span>
+              </a>
+            </div>
+            <p class="cta-meta" data-dl-meta>
+              Windows, macOS (Apple Silicon) and Linux. MIT license, no account.
+            </p>
+          </div>
+
+          <figure class="hero-art" aria-labelledby="hero-art-caption">
+            <p class="frame-name" aria-hidden="true">Items / Potion</p>
+            <div class="prompt-bubble">
+              <span class="prompt-who">You</span>
+              <p>A healing potion for my RPG, flat style, with parts I can recolor</p>
+            </div>
+            <div class="artboard artboard-hero">
+              <svg
+                class="potion potion--assemble"
+                viewBox="0 0 240 300"
+                role="img"
+                aria-labelledby="h-title"
+              >
+                <title id="h-title">
+                  A flat red potion bottle with a cork and a heart label, assembled from seven
+                  layers
+                </title>
+                <defs>
+                  <clipPath id="h-inside"><circle cx="120" cy="193" r="71" /></clipPath>
+                </defs>
+                <g class="pl pl-shadow" data-layer="shadow">
+                  <ellipse class="pt-shadow" cx="120" cy="282" rx="62" ry="8" />
+                </g>
+                <g class="pl pl-cork" data-layer="cork">
+                  <rect class="pt-cork" x="99" y="26" width="42" height="54" rx="7" />
+                  <path class="pt-grain" d="M108 38 H116 M124 48 H132 M108 56 H114" />
+                </g>
+                <g class="pl pl-liquid" data-layer="liquid" clip-path="url(#h-inside)">
+                  <g class="pt-rise">
+                    <g class="pt-level">
+                      <path
+                        class="pt-liquid"
+                        d="M20 150 Q35 142 50 150 T80 150 T110 150 T140 150 T170 150 T200 150 T230 150 V280 H20 Z"
+                      />
+                      <path
+                        class="pt-surface"
+                        d="M20 150 Q35 142 50 150 T80 150 T110 150 T140 150 T170 150 T200 150 T230 150"
+                      />
+                    </g>
+                  </g>
+                </g>
+                <g class="pl pl-bubbles" data-layer="bubbles" clip-path="url(#h-inside)">
+                  <circle class="pt-bubble" cx="94" cy="246" r="7" />
+                  <circle class="pt-bubble" cx="110" cy="260" r="4" />
+                  <circle class="pt-bubble" cx="160" cy="250" r="5" />
+                </g>
+                <g class="pl pl-glass" data-layer="glass">
+                  <path
+                    class="pt-glass"
+                    pathLength="1"
+                    d="M100 74 V118 A78 78 0 1 0 140 118 V74 Z"
+                  />
+                  <rect class="pt-rim" x="90" y="62" width="60" height="16" rx="8" />
+                </g>
+                <g class="pl pl-highlight" data-layer="highlight">
+                  <path class="pt-shine" pathLength="1" d="M68 206 A54 54 0 0 1 92 148" />
+                  <circle class="pt-glint" cx="104" cy="139" r="4" />
+                </g>
+                <g class="pl pl-label" data-layer="label">
+                  <rect class="pt-paper" x="84" y="196" width="72" height="46" rx="8" />
+                  <path
+                    class="pt-heart"
+                    d="M120 232 C104 223 99 214 104 207 C108 202 116 203 120 209 C124 203 132 202 136 207 C141 214 136 223 120 232 Z"
+                  />
+                </g>
+              </svg>
+              <span class="crop crop-tl" aria-hidden="true"></span
+              ><span class="crop crop-tr" aria-hidden="true"></span
+              ><span class="crop crop-bl" aria-hidden="true"></span
+              ><span class="crop crop-br" aria-hidden="true"></span>
+            </div>
+            <ol class="layer-list" aria-label="Layers the agent created, front to back">
+              <li><span class="layer-eye" aria-hidden="true"></span>label</li>
+              <li><span class="layer-eye" aria-hidden="true"></span>highlight</li>
+              <li><span class="layer-eye" aria-hidden="true"></span>glass</li>
+              <li><span class="layer-eye" aria-hidden="true"></span>bubbles</li>
+              <li><span class="layer-eye" aria-hidden="true"></span>liquid</li>
+              <li><span class="layer-eye" aria-hidden="true"></span>cork</li>
+              <li><span class="layer-eye" aria-hidden="true"></span>shadow</li>
+            </ol>
+            <figcaption id="hero-art-caption" class="facts">
+              <span>Clean SVG</span><span>7 named layers</span><span>3 controls</span
+              ><span>Transparent</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- One layer at a time -->
+      <section class="section" id="edit" aria-labelledby="edit-title">
+        <div class="wrap split">
+          <div class="prose">
+            <p class="frame-name">01 · Edits</p>
+            <h2 id="edit-title">Ask for a change. Only that part&nbsp;moves.</h2>
+            <p>
+              The agent never rewrites your file. It reads the layer tree, picks the layer by its id
+              and calls a tool on it:
+              <code>set_layer_parameter</code> for a color, <code>patch_layer</code> for a few lines
+              of SVG, <code>create_layer</code> for something new. The other layers stay as they
+              were, and each change is one step in your Undo history.
+            </p>
+            <p>
+              After a change, the agent renders the layer to check its own work before it answers
+              you.
+            </p>
+            <p class="note">
+              This demo is an illustration. In NoSVG, the model you connect makes these calls.
+            </p>
+          </div>
+
+          <div class="demo" data-edit-demo>
+            <div class="demo-asks needs-js" role="group" aria-label="Ask the agent for a change">
+              <button type="button" class="chip-button" data-edit="poison">
+                Turn it into a poison
+              </button>
+              <button type="button" class="chip-button" data-edit="skull">
+                Put a skull on the label
+              </button>
+              <button type="button" class="chip-button" data-edit="sparkle">Add a sparkle</button>
+              <button type="button" class="chip-button chip-undo" data-edit-undo disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M9 6 L4 11 L9 16 M4 11 H14 A5 5 0 0 1 14 21 H10" />
+                </svg>
+                Undo
+              </button>
+            </div>
+            <div class="artboard artboard-demo">
+              <svg
+                class="potion"
+                viewBox="0 0 240 300"
+                role="img"
+                aria-labelledby="e-title"
+                data-edit-art
+              >
+                <title id="e-title">The potion bottle the agent is editing</title>
+                <defs>
+                  <clipPath id="e-inside"><circle cx="120" cy="193" r="71" /></clipPath>
+                </defs>
+                <g class="pl pl-shadow" data-layer="shadow">
+                  <ellipse class="pt-shadow" cx="120" cy="282" rx="62" ry="8" />
+                </g>
+                <g class="pl pl-cork" data-layer="cork">
+                  <rect class="pt-cork" x="99" y="26" width="42" height="54" rx="7" />
+                  <path class="pt-grain" d="M108 38 H116 M124 48 H132 M108 56 H114" />
+                </g>
+                <g class="pl pl-liquid" data-layer="liquid" clip-path="url(#e-inside)">
+                  <g class="pt-level">
+                    <path
+                      class="pt-liquid"
+                      d="M20 150 Q35 142 50 150 T80 150 T110 150 T140 150 T170 150 T200 150 T230 150 V280 H20 Z"
+                    />
+                    <path
+                      class="pt-surface"
+                      d="M20 150 Q35 142 50 150 T80 150 T110 150 T140 150 T170 150 T200 150 T230 150"
+                    />
+                  </g>
+                </g>
+                <g class="pl pl-bubbles" data-layer="bubbles" clip-path="url(#e-inside)">
+                  <circle class="pt-bubble" cx="94" cy="246" r="7" />
+                  <circle class="pt-bubble" cx="110" cy="260" r="4" />
+                  <circle class="pt-bubble" cx="160" cy="250" r="5" />
+                </g>
+                <g class="pl pl-glass" data-layer="glass">
+                  <path class="pt-glass" d="M100 74 V118 A78 78 0 1 0 140 118 V74 Z" />
+                  <rect class="pt-rim" x="90" y="62" width="60" height="16" rx="8" />
+                </g>
+                <g class="pl pl-highlight" data-layer="highlight">
+                  <path class="pt-shine" d="M68 206 A54 54 0 0 1 92 148" />
+                  <circle class="pt-glint" cx="104" cy="139" r="4" />
+                </g>
+                <g class="pl pl-label" data-layer="label">
+                  <rect class="pt-paper" x="84" y="196" width="72" height="46" rx="8" />
+                  <path
+                    class="pt-heart"
+                    d="M120 232 C104 223 99 214 104 207 C108 202 116 203 120 209 C124 203 132 202 136 207 C141 214 136 223 120 232 Z"
+                  />
+                  <g class="pt-skull">
+                    <path
+                      class="pt-bone"
+                      d="M107 218 A13 13 0 1 1 133 218 V224 H128 V231 H112 V224 H107 Z"
+                    />
+                    <circle class="pt-socket" cx="114.5" cy="215" r="3.5" />
+                    <circle class="pt-socket" cx="125.5" cy="215" r="3.5" />
+                  </g>
+                </g>
+                <g class="pl pl-sparkle" data-layer="sparkle">
+                  <path
+                    class="pt-spark"
+                    d="M184 98 Q186 114 202 116 Q186 118 184 134 Q182 118 166 116 Q182 114 184 98 Z"
+                  />
+                  <path
+                    class="pt-spark"
+                    d="M206 144 Q207 151 214 152 Q207 153 206 160 Q205 153 198 152 Q205 151 206 144 Z"
+                  />
+                </g>
+                <g class="pt-select" data-select>
+                  <rect class="pt-select-box" x="0" y="0" width="0" height="0" />
+                  <rect class="pt-handle" x="0" y="0" width="7" height="7" />
+                  <rect class="pt-handle" x="0" y="0" width="7" height="7" />
+                  <rect class="pt-handle" x="0" y="0" width="7" height="7" />
+                  <rect class="pt-handle" x="0" y="0" width="7" height="7" />
+                </g>
+              </svg>
+            </div>
+            <div class="tool-card" data-tool-card>
+              <p class="tool-head">
+                <span class="tool-dot" aria-hidden="true"></span
+                ><span data-tool-name>get_layer_tree</span>
+              </p>
+              <pre class="tool-args" data-tool-args>{ "frameId": "potion" }</pre>
+              <p class="tool-result" data-tool-result>
+                7 layers: shadow, cork, liquid, bubbles, glass, highlight, label
+              </p>
+            </div>
+            <p class="visually-hidden" aria-live="polite" data-edit-status></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="section section-alt" id="controls" aria-labelledby="controls-title">
+        <div class="wrap split split-reverse">
+          <div class="prose">
+            <p class="frame-name">02 · Controls</p>
+            <h2 id="controls-title">Then tune it yourself, without asking&nbsp;again.</h2>
+            <p>
+              Every part the agent draws comes with a few controls: colors, sizes, show or hide,
+              text. Drag them in the Inspector and the artwork follows at once. Try the three on
+              this potion.
+            </p>
+            <p>
+              Need a fix no control covers? Open drawing mode and edit the layer by hand with pens,
+              brushes and shapes. Undo and Redo cover every change, yours and the agent’s.
+            </p>
+          </div>
+
+          <div class="demo demo-controls">
+            <div class="artboard artboard-demo">
+              <svg
+                class="potion"
+                viewBox="0 0 240 300"
+                role="img"
+                aria-labelledby="c-title"
+                data-controls-art
+              >
+                <title id="c-title">The potion bottle, changing as you use the controls</title>
+                <defs>
+                  <clipPath id="c-inside"><circle cx="120" cy="193" r="71" /></clipPath>
+                </defs>
+                <g class="pl pl-shadow" data-layer="shadow">
+                  <ellipse class="pt-shadow" cx="120" cy="282" rx="62" ry="8" />
+                </g>
+                <g class="pl pl-cork" data-layer="cork">
+                  <rect class="pt-cork" x="99" y="26" width="42" height="54" rx="7" />
+                  <path class="pt-grain" d="M108 38 H116 M124 48 H132 M108 56 H114" />
+                </g>
+                <g class="pl pl-liquid" data-layer="liquid" clip-path="url(#c-inside)">
+                  <g class="pt-level">
+                    <path
+                      class="pt-liquid"
+                      d="M20 150 Q35 142 50 150 T80 150 T110 150 T140 150 T170 150 T200 150 T230 150 V280 H20 Z"
+                    />
+                    <path
+                      class="pt-surface"
+                      d="M20 150 Q35 142 50 150 T80 150 T110 150 T140 150 T170 150 T200 150 T230 150"
+                    />
+                  </g>
+                </g>
+                <g class="pl pl-bubbles" data-layer="bubbles" clip-path="url(#c-inside)">
+                  <circle class="pt-bubble" cx="94" cy="246" r="7" />
+                  <circle class="pt-bubble" cx="110" cy="260" r="4" />
+                  <circle class="pt-bubble" cx="160" cy="250" r="5" />
+                </g>
+                <g class="pl pl-glass" data-layer="glass">
+                  <path class="pt-glass" d="M100 74 V118 A78 78 0 1 0 140 118 V74 Z" />
+                  <rect class="pt-rim" x="90" y="62" width="60" height="16" rx="8" />
+                </g>
+                <g class="pl pl-highlight" data-layer="highlight">
+                  <path class="pt-shine" d="M68 206 A54 54 0 0 1 92 148" />
+                  <circle class="pt-glint" cx="104" cy="139" r="4" />
+                </g>
+                <g class="pl pl-label" data-layer="label">
+                  <rect class="pt-paper" x="84" y="196" width="72" height="46" rx="8" />
+                  <path
+                    class="pt-heart"
+                    d="M120 232 C104 223 99 214 104 207 C108 202 116 203 120 209 C124 203 132 202 136 207 C141 214 136 223 120 232 Z"
+                  />
+                </g>
+              </svg>
+            </div>
+            <form class="inspector needs-js" data-controls aria-label="Potion controls">
+              <fieldset class="control">
+                <legend><span class="control-layer">liquid</span> Color</legend>
+                <div class="swatches">
+                  <label class="swatch swatch-red"
+                    ><input type="radio" name="liquid-color" value="#e5484d" checked /><span
+                      >Healing red</span
+                    ></label
+                  >
+                  <label class="swatch swatch-blue"
+                    ><input type="radio" name="liquid-color" value="#3e63dd" /><span
+                      >Mana blue</span
+                    ></label
+                  >
+                  <label class="swatch swatch-green"
+                    ><input type="radio" name="liquid-color" value="#46a758" /><span
+                      >Poison green</span
+                    ></label
+                  >
+                  <label class="swatch swatch-gold"
+                    ><input type="radio" name="liquid-color" value="#f5b301" /><span
+                      >Luck gold</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <div class="control">
+                <label for="c-level"><span class="control-layer">liquid</span> Fill level</label>
+                <input
+                  id="c-level"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="90"
+                  step="1"
+                  data-level
+                  aria-describedby="c-level-out"
+                />
+                <output id="c-level-out" for="c-level" data-level-out>90%</output>
+              </div>
+              <div class="control control-row">
+                <label class="switch" for="c-cork">
+                  <span><span class="control-layer">cork</span> Show the cork</span>
+                  <input id="c-cork" type="checkbox" role="switch" checked data-cork />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Export -->
+      <section class="section" id="export" aria-labelledby="export-title">
+        <div class="wrap split">
+          <div class="prose">
+            <p class="frame-name">03 · Export</p>
+            <h2 id="export-title">Hand off the asset, or every layer of&nbsp;it.</h2>
+            <p>
+              Export a frame or a selection as SVG or PNG. Need the parts apart? Photoshop PSD,
+              OpenRaster and Aseprite exports keep the layers separate, so the liquid, the glass and
+              the cork open as their own layers in Photoshop, Krita, GIMP or Aseprite.
+            </p>
+            <ul class="format-list" aria-label="Export formats">
+              <li><b>SVG</b> vector</li>
+              <li><b>PNG</b> image</li>
+              <li><b>PSD</b> Photoshop</li>
+              <li><b>ORA</b> Krita · GIMP</li>
+              <li><b>ASE</b> Aseprite</li>
+            </ul>
+          </div>
+          <figure class="explode" aria-label="The potion pulled apart into its seven layers">
+            <div class="explode-stage" aria-hidden="true">
+              <div class="explode-stack">
+                <div class="plane plane-1">
+                  <svg class="potion" viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                    <use href="#s-shadow" /></svg
+                  ><span>shadow</span>
+                </div>
+                <div class="plane plane-2">
+                  <svg class="potion" viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                    <use href="#s-cork" /></svg
+                  ><span>cork</span>
+                </div>
+                <div class="plane plane-3">
+                  <svg class="potion" viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                    <use href="#s-liquid" /></svg
+                  ><span>liquid</span>
+                </div>
+                <div class="plane plane-4">
+                  <svg class="potion" viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                    <use href="#s-bubbles" /></svg
+                  ><span>bubbles</span>
+                </div>
+                <div class="plane plane-5">
+                  <svg class="potion" viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                    <use href="#s-glass" /></svg
+                  ><span>glass</span>
+                </div>
+                <div class="plane plane-6">
+                  <svg class="potion" viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                    <use href="#s-highlight" /></svg
+                  ><span>highlight</span>
+                </div>
+                <div class="plane plane-7">
+                  <svg class="potion" viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                    <use href="#s-label" /></svg
+                  ><span>label</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="visually-hidden">
+              Seven layers, back to front: shadow, cork, liquid, bubbles, glass, highlight, label.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+        <div class="wrap split split-reverse">
+          <div class="prose">
+            <p class="frame-name">04 · Projects</p>
+            <h2 id="projects-title">One file holds the whole&nbsp;set.</h2>
+            <p>
+              A project is a single portable <code>.nosvg</code> file. Inside it, packs work like
+              separate canvases (one per game level or vehicle set), each pack holds named frames,
+              and each frame is an SVG asset with its own layers. Pictures and documents you add
+              live in the same file, where the agent can read and place them.
+            </p>
+            <p>
+              Sorting layers decide what paints in front, the way game engines do it, so the layer
+              tree can stay organized by meaning. Projects autosave within seconds, and unsaved work
+              comes back after a crash.
+            </p>
+          </div>
+          <div
+            class="file-card"
+            role="img"
+            aria-label="Example project file: my-rpg.nosvg with an Items pack of three frames, a Characters pack, project files and chats"
+          >
+            <p class="file-name">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19" />
+              </svg>
+              my-rpg.nosvg
+            </p>
+            <ul class="tree" aria-hidden="true">
+              <li>
+                <span class="tree-kind">Pack</span> Items
+                <ul>
+                  <li><span class="tree-kind">Frame</span> Potion / Healing</li>
+                  <li><span class="tree-kind">Frame</span> Potion / Mana</li>
+                  <li><span class="tree-kind">Frame</span> Sword</li>
+                </ul>
+              </li>
+              <li><span class="tree-kind">Pack</span> Characters</li>
+              <li><span class="tree-kind">Files</span> 4 pictures, 1 PDF</li>
+              <li><span class="tree-kind">Chats</span> 3 threads</li>
+            </ul>
+            <div class="sorting" aria-hidden="true">
+              <p class="sorting-title">Sorting layers</p>
+              <ol>
+                <li>Background</li>
+                <li>Default</li>
+                <li>Characters</li>
+                <li>FX</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MCP -->
+      <section class="section" id="mcp" aria-labelledby="mcp-title">
+        <div class="wrap split">
+          <div class="prose">
+            <p class="frame-name">05 · MCP mode</p>
+            <h2 id="mcp-title">Already have an agent? Let it&nbsp;draw.</h2>
+            <p>
+              Press <b>MCP mode</b> in the chat header and NoSVG starts a local MCP server. Claude
+              Code, Codex, Cursor, VS Code, LM Studio, Zed, Gemini CLI and other MCP clients then
+              work in the open project with the same tools as the built-in chat, and every change
+              lands in your Undo history.
+            </p>
+            <p class="note">
+              The server listens on this computer only, on port 7430 unless you change it. It has no
+              password, so turn on local-network access only on a network you trust.
+            </p>
+          </div>
+          <div class="terminal" aria-label="Commands that connect a coding agent to NoSVG">
+            <p class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></p>
+            <div class="terminal-line">
+              <code data-copy-source="claude"
+                ><span class="prompt" aria-hidden="true">$ </span>claude mcp add --transport http
+                nosvg http://127.0.0.1:7430/mcp</code
+              >
+              <button type="button" class="copy-button needs-js" data-copy="claude">
+                Copy<span class="visually-hidden"> the Claude Code command</span>
+              </button>
+            </div>
+            <div class="terminal-line">
+              <code data-copy-source="codex"
+                ><span class="prompt" aria-hidden="true">$ </span>codex mcp add nosvg --url
+                http://127.0.0.1:7430/mcp</code
+              >
+              <button type="button" class="copy-button needs-js" data-copy="codex">
+                Copy<span class="visually-hidden"> the Codex command</span>
+              </button>
+            </div>
+            <p class="terminal-out">
+              # then ask your agent: “draw a mana potion in the open NoSVG project”
+            </p>
+            <p class="visually-hidden" aria-live="polite" data-copy-status></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section section-alt" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <p class="frame-name">06 · Also in the box</p>
+          <h2 id="features-title" class="features-title">Built for people who ship assets.</h2>
+          <dl class="feature-grid">
+            <div class="feature feature-wide">
+              <dt>Your AI, or one on your own computer</dt>
+              <dd>
+                Bring an API key for OpenAI, Anthropic, Google, OpenRouter, Mistral and others, sign
+                in with a ChatGPT Plus or Pro subscription, or point NoSVG at any OpenAI-compatible
+                server, including LM Studio or Ollama running locally. Keys stay in your system’s
+                secure storage, never in project files.
+              </dd>
+            </div>
+            <div class="feature">
+              <dt>Safe SVG</dt>
+              <dd>
+                Imported and generated SVG never runs scripts. The built-in agent has no shell and
+                no file-system tools; it works on the open project.
+              </dd>
+            </div>
+            <div class="feature">
+              <dt>Project files</dt>
+              <dd>
+                Keep pictures, SVG, PDF and text in the project. Type @ in the chat to point the
+                agent at one.
+              </dd>
+            </div>
+            <div class="feature">
+              <dt>Project MCP servers</dt>
+              <dd>
+                Connect a project to remote MCP servers, an image generator for example. Every file
+                they return lands in the project.
+              </dd>
+            </div>
+            <div class="feature">
+              <dt>Outline tracing</dt>
+              <dd>
+                An optional agent tool that turns a picture’s dark lines into editable layers that
+                keep its form.
+              </dd>
+            </div>
+            <div class="feature">
+              <dt>Drawing mode</dt>
+              <dd>Pens, brushes, shapes and text for the edits you’d rather do yourself.</dd>
+            </div>
+            <div class="feature feature-span">
+              <dt>Updates you approve</dt>
+              <dd>
+                New versions download in the background, are checked against the release signing
+                key, and install only when you restart.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="section download" id="download" aria-labelledby="download-title">
+        <div class="wrap">
+          <div class="download-head">
+            <img src="assets/logo-256.png" width="96" height="96" alt="" class="download-logo" />
+            <div>
+              <h2 id="download-title">Download NoSVG</h2>
+              <p class="lead-small">
+                Free for everyone, with no account.
+                <span data-version-long>The current release is a beta.</span> Your projects, chats
+                and settings stay on your computer; requests go only to the AI provider you set up.
+              </p>
+            </div>
+          </div>
+
+          <table class="downloads">
+            <caption class="visually-hidden">
+              Installers for each system
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">System</th>
+                <th scope="col">File</th>
+                <th scope="col"><span class="visually-hidden">Download</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-asset="windows">
+                <th scope="row">Windows 10 / 11</th>
+                <td>
+                  <code data-asset-name>NoSVG_&lt;version&gt;_Beta_x64-setup.exe</code>
+                  <span class="size" data-asset-size></span>
+                </td>
+                <td>
+                  <a
+                    class="button button-small"
+                    href="https://github.com/bigclumsypanda/nosvg-app/releases/latest"
+                    data-asset-link
+                    >Get<span class="visually-hidden"> the Windows installer</span></a
+                  >
+                </td>
+              </tr>
+              <tr data-asset="mac">
+                <th scope="row">macOS, Apple Silicon</th>
+                <td>
+                  <code data-asset-name>NoSVG_&lt;version&gt;_Beta_aarch64.dmg</code>
+                  <span class="size" data-asset-size></span>
+                </td>
+                <td>
+                  <a
+                    class="button button-small"
+                    href="https://github.com/bigclumsypanda/nosvg-app/releases/latest"
+                    data-asset-link
+                    >Get<span class="visually-hidden"> the macOS disk image</span></a
+                  >
+                </td>
+              </tr>
+              <tr data-asset="appimage">
+                <th scope="row">Linux, any distribution</th>
+                <td>
+                  <code data-asset-name>NoSVG_&lt;version&gt;_Beta_amd64.AppImage</code>
+                  <span class="size" data-asset-size></span>
+                </td>
+                <td>
+                  <a
+                    class="button button-small"
+                    href="https://github.com/bigclumsypanda/nosvg-app/releases/latest"
+                    data-asset-link
+                    >Get<span class="visually-hidden"> the Linux AppImage</span></a
+                  >
+                </td>
+              </tr>
+              <tr data-asset="deb">
+                <th scope="row">Linux, Debian / Ubuntu</th>
+                <td>
+                  <code data-asset-name>NoSVG_&lt;version&gt;_Beta_amd64.deb</code>
+                  <span class="size" data-asset-size></span>
+                </td>
+                <td>
+                  <a
+                    class="button button-small"
+                    href="https://github.com/bigclumsypanda/nosvg-app/releases/latest"
+                    data-asset-link
+                    >Get<span class="visually-hidden"> the Debian package</span></a
+                  >
+                </td>
+              </tr>
+              <tr data-asset="rpm">
+                <th scope="row">Linux, Fedora / openSUSE</th>
+                <td>
+                  <code data-asset-name>NoSVG_&lt;version&gt;_Beta_x86_64.rpm</code>
+                  <span class="size" data-asset-size></span>
+                </td>
+                <td>
+                  <a
+                    class="button button-small"
+                    href="https://github.com/bigclumsypanda/nosvg-app/releases/latest"
+                    data-asset-link
+                    >Get<span class="visually-hidden"> the RPM package</span></a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="first-run">
+            <h3>The first launch</h3>
+            <p>
+              The installers are not signed with paid certificates yet, so your system warns you
+              once. On Windows, choose
+              <b>More info</b>, then <b>Run anyway</b>. On macOS, open NoSVG, then allow it under
+              <b>System Settings › Privacy &amp; Security</b>. On Linux, make the AppImage
+              executable or install the <code>.deb</code> or <code>.rpm</code>; NoSVG needs
+              WebKitGTK 4.1. Every release lists SHA-256 checksums in <code>SHA256SUMS</code>.
+            </p>
+            <p>
+              <a href="https://github.com/bigclumsypanda/nosvg-app/releases"
+                >All releases and release notes</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+        <div class="wrap narrow">
+          <h2 id="faq-title">Questions people ask first</h2>
+          <details>
+            <summary>Is it really free?</summary>
+            <p>
+              Yes. NoSVG is MIT-licensed open source, with no account and no paid tier. What you pay
+              for is the AI you choose, and a model on your own computer costs nothing. The assets
+              you make are yours.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need an AI provider to use it?</summary>
+            <p>
+              For the chat, yes: add an API key, a subscription sign-in or a local OpenAI-compatible
+              server. Without one you can still open, edit, draw and export, or connect your own
+              agent through MCP mode.
+            </p>
+          </details>
+          <details>
+            <summary>Where do my files and prompts go?</summary>
+            <p>
+              Projects, chats and settings stay on your computer. Prompts go only to the provider
+              you configure. The app checks GitHub for updates, and you can turn that off under
+              About.
+            </p>
+          </details>
+          <details>
+            <summary>Is my Mac supported?</summary>
+            <p>Macs with Apple Silicon are. There is no build for Intel Macs yet.</p>
+          </details>
+          <details>
+            <summary>Can I build it from source?</summary>
+            <p>
+              Yes. You need Node 22.13 or newer, pnpm, Rust and the Tauri 2 prerequisites; the steps
+              are in the
+              <a href="https://github.com/bigclumsypanda/nosvg-app#build-from-source">README</a>.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Open source -->
+      <section class="section oss" id="open-source" aria-labelledby="oss-title">
+        <div class="wrap oss-grid">
+          <div>
+            <h2 id="oss-title">Made in the open by one developer.</h2>
+            <p>
+              The whole app, the TypeScript editor and the Rust side alike, is on GitHub under the
+              MIT License. Bug reports, ideas and pull requests are welcome, and the repository is
+              set up for AI coding agents too: read <code>AGENTS.md</code> first.
+            </p>
+            <div class="cta-row">
+              <a class="button button-primary" href="https://github.com/bigclumsypanda/nosvg-app"
+                >Star NoSVG on GitHub</a
+              >
+              <a
+                class="button button-ghost"
+                href="https://github.com/bigclumsypanda/nosvg-app/blob/main/CONTRIBUTING.md"
+                >How to contribute</a
+              >
+            </div>
+            <p class="small-links">
+              <a href="https://github.com/bigclumsypanda/nosvg-app/issues">Report a problem</a>
+              <a href="https://github.com/bigclumsypanda/nosvg-app/tree/main/docs/architecture"
+                >Architecture docs</a
+              >
+              <a href="https://github.com/bigclumsypanda/nosvg-app/blob/main/SECURITY.md"
+                >Report a security issue</a
+              >
+            </p>
+          </div>
+          <aside class="support" aria-labelledby="support-title">
+            <h3 id="support-title">Support the work</h3>
+            <p>If NoSVG saves you time, you can chip in:</p>
+            <ul>
+              <li>
+                <a href="https://en.tipeee.com/andriiplaksin/">Tipeee</a>, one-time or monthly
+              </li>
+              <li><a href="https://ko-fi.com/skystm">Ko-fi</a>, no account needed</li>
+              <li>
+                <a href="https://www.patreon.com/cw/SkySTM">Patreon</a>, with development updates
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p>
+          © 2026 Andrii Plaksin. NoSVG is released under the
+          <a href="https://github.com/bigclumsypanda/nosvg-app/blob/main/LICENSE.txt">MIT License</a
+          >. The NoSVG name and logo are not licensed for other products.
+        </p>
+        <p>
+          This page sets no cookies and runs no analytics. It asks GitHub’s public API for the
+          latest release. Fonts: Geist and JetBrains Mono,
+          <a href="assets/fonts/Geist-OFL.txt">SIL Open Font License</a>.
+        </p>
+      </div>
+    </footer>
+
+    <!-- The potion's layers, drawn once for the exploded export view. -->
+    <svg class="sprite potion" viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="s-inside"><circle cx="120" cy="193" r="71" /></clipPath>
+        <g id="s-shadow" class="pl-shadow">
+          <ellipse class="pt-shadow" cx="120" cy="282" rx="62" ry="8" />
+        </g>
+        <g id="s-cork" class="pl-cork">
+          <rect class="pt-cork" x="99" y="26" width="42" height="54" rx="7" />
+          <path class="pt-grain" d="M108 38 H116 M124 48 H132 M108 56 H114" />
+        </g>
+        <g id="s-liquid" class="pl-liquid" clip-path="url(#s-inside)">
+          <path
+            class="pt-liquid"
+            d="M20 150 Q35 142 50 150 T80 150 T110 150 T140 150 T170 150 T200 150 T230 150 V280 H20 Z"
+          />
+          <path
+            class="pt-surface"
+            d="M20 150 Q35 142 50 150 T80 150 T110 150 T140 150 T170 150 T200 150 T230 150"
+          />
+        </g>
+        <g id="s-bubbles" class="pl-bubbles" clip-path="url(#s-inside)">
+          <circle class="pt-bubble" cx="94" cy="246" r="7" />
+          <circle class="pt-bubble" cx="110" cy="260" r="4" />
+          <circle class="pt-bubble" cx="160" cy="250" r="5" />
+        </g>
+        <g id="s-glass" class="pl-glass">
+          <path class="pt-glass" d="M100 74 V118 A78 78 0 1 0 140 118 V74 Z" />
+          <rect class="pt-rim" x="90" y="62" width="60" height="16" rx="8" />
+        </g>
+        <g id="s-highlight" class="pl-highlight">
+          <path class="pt-shine" d="M68 206 A54 54 0 0 1 92 148" />
+          <circle class="pt-glint" cx="104" cy="139" r="4" />
+        </g>
+        <g id="s-label" class="pl-label">
+          <rect class="pt-paper" x="84" y="196" width="72" height="46" rx="8" />
+          <path
+            class="pt-heart"
+            d="M120 232 C104 223 99 214 104 207 C108 202 116 203 120 209 C124 203 132 202 136 207 C141 214 136 223 120 232 Z"
+          />
+        </g>
+      </defs>
+    </svg>
+  </body>
+</html>

@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => {
       host: host || false,
       hmr: host ? { protocol: "ws", host, port: 1421 } : undefined,
       watch: {
-        ignored: ["**/src-tauri/**", "**/tests/**", "**/fixtures/**", "**/scripts/**", "**/coverage/**", "**/*.md"],
+        ignored: ["**/src-tauri/**", "**/tests/**", "**/fixtures/**", "**/scripts/**", "**/coverage/**", "**/site/**", "**/*.md"],
       },
     },
     // No env prefix exposure: only the explicit values above are defined; TAURI_ENV_* stays build-only.
