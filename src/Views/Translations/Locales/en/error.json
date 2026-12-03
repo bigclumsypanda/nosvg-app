@@ -1,0 +1,6 @@
+{
+  "title": "Something went wrong",
+  "subtitle": "NoSVG hit an unrecoverable error. Restart the application; if the problem persists, export diagnostics.",
+  "detail": "Error detail",
+  "reload": "Reload"
+}

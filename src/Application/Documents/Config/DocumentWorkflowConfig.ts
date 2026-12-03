@@ -1,0 +1,1 @@
+export const MIN_DOCUMENT_DIMENSION = 1;

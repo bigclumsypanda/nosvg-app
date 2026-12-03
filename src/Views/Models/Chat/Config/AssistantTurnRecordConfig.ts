@@ -1,0 +1,16 @@
+export const ASSISTANT_TURN_RECORD = Object.freeze({
+  open: "<turn-record>",
+  close: "</turn-record>",
+  heading: "NoSVG log of this turn (tool activity, not shown to the user as text):",
+  changed: "Changed",
+  read: "Read",
+  failed: "Failed",
+  cancelled: "The user stopped this turn before it finished; changes already made stay in the document.",
+  interrupted: "This turn was interrupted before it finished; changes already made stay in the document.",
+  error: "This turn ended with an error",
+  truncated: "The reply was cut off at the output limit.",
+  maxChanges: 12,
+  maxSummaryChars: 160,
+  maxErrorChars: 200,
+  maxExplainedFailures: 4,
+});

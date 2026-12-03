@@ -1,0 +1,1 @@
+export const PI_MODEL_FILTER_THRESHOLD = 6;

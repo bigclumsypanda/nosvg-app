@@ -1,0 +1,15 @@
+export const PROVIDER_MARKS: Readonly<Record<string, string>> = {
+  openai: "OAI",
+  anthropic: "A",
+  google: "G",
+  chatgpt: "GPT",
+  xai: "xAI",
+  openrouter: "OR",
+  deepseek: "DS",
+  mistral: "M",
+  moonshot: "K",
+  groq: "GQ",
+  together: "TG",
+  "opencode-go": "Go",
+  "opencode-zen": "Zen",
+};

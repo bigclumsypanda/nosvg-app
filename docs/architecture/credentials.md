@@ -1,0 +1,8 @@
+# Credentials and providers
+
+- At-rest provider secrets live only in the native secure store (Stronghold) and are reached through the Pi `CredentialStore` adapter (`read`, metadata-only `list`, serialized `modify`, `delete`). They are never written to localStorage, project files, SQLite or chat history.
+- `CredentialStore.modify` is serialized per provider in the renderer and commits through a native compare-and-set revision command, so OAuth refresh runs under the store lock and concurrent writers cannot lose an update.
+- Inference runs directly from the webview, so a credential used for a request exists transiently in renderer memory. Secure storage protects credentials at rest, not a compromised renderer at inference time; secrets are never persisted or logged. A threat model that forbids renderer secrets needs a narrow native or proxy transport, without moving the agent loop out of TypeScript.
+- API-key login and refresh use browser `@earendil-works/pi-ai` `Models`. Built-in subscription OAuth flows are Node-only upstream and sit behind the auth-only `PiAuthHelperPort`; without a helper the UI shows `oauth-requires-auth-helper`. A helper may only start, answer, cancel or refresh a login — never run an agent, own chats, register tools, touch projects, the filesystem or a shell, or host MCP.
+- Provider and model state has one source: the Pi-backed `PiProviderRegistry`. Custom OpenAI-compatible endpoints get destination validation and never send a fabricated `Authorization` header when they are keyless.
+- The vault password lives in the OS keyring (`keyring` v3 with a native backend per platform).

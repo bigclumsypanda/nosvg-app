@@ -1,0 +1,27 @@
+{
+  "character": {
+    "toolChars": 1747,
+    "layers": 2,
+    "ssim": 0.887
+  },
+  "inked": {
+    "toolChars": 4638,
+    "layers": 2,
+    "ssim": 0.631
+  },
+  "lineart": {
+    "toolChars": 1966,
+    "layers": 2,
+    "ssim": 0.957
+  },
+  "logo": {
+    "toolChars": 1659,
+    "layers": 2,
+    "ssim": 0.711
+  },
+  "sprite": {
+    "toolChars": 1105,
+    "layers": 2,
+    "ssim": 0.606
+  }
+}

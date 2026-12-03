@@ -1,0 +1,1 @@
+export const MAX_EXTERNAL_OPEN_PATHS = 64;

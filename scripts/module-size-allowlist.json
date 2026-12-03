@@ -1,0 +1,102 @@
+{
+  "//": "Exceptions to check-module-size.mjs: entries raise the 700-line module cap, classEntries the 250-line class cap. Delete an entry once its file or class fits.",
+  "entries": [
+    {
+      "path": "src-tauri/src/format/fixtures.rs",
+      "maxLines": 950,
+      "reason": "Declarative container/artwork fixture builders and raw-ZIP helpers used only by tests; splitting by fixture category would make navigation worse, which the architecture doc explicitly permits for this file."
+    }
+  ],
+  "classEntries": [
+    {
+      "path": "src/Infrastructure/Native/Mock/Models/MockDocumentStore.ts",
+      "className": "MockDocumentStore",
+      "maxLines": 300,
+      "reason": "In-memory `.nosvg` store simulation shared by the mock document-files adapter and standalone test fixtures: manifest fixture building, wire-format encode/decode, byte normalization, fingerprinting, save validation and open/migration all operate on the same stored-document shape and its error taxonomy. Only slightly over the class guideline; splitting the codec from the store policy would duplicate the wire types without separating concerns."
+    },
+    {
+      "path": "src/Domain/Transactions/Engine/Models/TransactionEngine.ts",
+      "className": "TransactionEngine",
+      "maxLines": 500,
+      "reason": "Stateful TransactionEngine: undo/redo history, idempotency registry, gesture session and listeners are read/written across nearly every method. Splitting further would trade transaction-safety guarantees for a smaller line count."
+    },
+    {
+      "path": "src/Domain/Layers/Models/LayerService.ts",
+      "className": "LayerService",
+      "maxLines": 520,
+      "reason": "Stateful semantic layer service: the project/getNode/create/replace/delete/duplicate/rename/reorder/reparent/group/ungroup/visibility/lock/parameter operations all submit through the same engine submit/assertLayerExists/assertUnlocked/assertSubtreeUnlocked/normalizeSelection guards and the same treeState. Reparent planning, semantic projection, visibility queries and id generation are already extracted into ReparentPlanner/SemanticTreeProjector/SemanticVisibility/LayerIdFactory; the remaining methods are one cohesive mutation facade over the engine."
+    },
+    {
+      "path": "src/Application/Agents/Tools/DocumentMutationToolDefinitions.ts",
+      "className": "DocumentMutationToolDefinitions",
+      "maxLines": 500,
+      "reason": "Declarative catalog: one static create() that lists the nine mutation tool schemas with their inline field validators. It is data plus per-field validation, not a state machine; splitting it would scatter one cohesive tool contract across files without reducing coupling."
+    },
+    {
+      "path": "src/Application/Documents/Workflow/DocumentWorkflowServiceFactory.ts",
+      "className": "DocumentWorkflowServiceFactory",
+      "maxLines": 440,
+      "reason": "Stateful session-lifecycle factory: the sessionsByPath/openingByPath registries, the single-flight openPath, newSession wiring and the drop/export delegation all close over the same mutable session registry and per-session lifecycle. Pure path/manifest helpers, drop classification and export-transfer methods are already extracted; a further split would thread the same registry and editor-session construction through extra interfaces without separating concerns."
+    },
+    {
+      "path": "src/Application/Persistence/Repositories/ProviderRepository.ts",
+      "className": "ProviderRepository",
+      "maxLines": 330,
+      "reason": "Provider profile/model repository: profile and model CRUD plus capability-verification invalidation and discovery-cache sync all share the same requireProfile/profileIdForModel guards, explicit-cascade semantics and transaction boundaries. Row decoding and SQL step building are already extracted into ProviderRowMapper/ProviderSqlSteps; a further split would duplicate the guarded-port surface across partial classes."
+    },
+    {
+      "path": "src/Application/Agents/Tools/DocumentReadToolDefinitions.ts",
+      "className": "DocumentReadToolDefinitions",
+      "maxLines": 300,
+      "reason": "Declarative catalog: one static create() that lists the six read tool schemas with their inline field validators plus the shared optional frameId target (and get_layer's shapeId for layers over the read budget). It is data plus per-field validation, not a state machine; splitting it would scatter one cohesive tool contract across files without reducing coupling (same justification as the mutation catalog)."
+    },
+    {
+      "path": "src/Application/Chat/Persistence/ScopedChatSessionRegistry.ts",
+      "className": "ScopedChatSessionRegistry",
+      "maxLines": 320,
+      "reason": "Scope-aware session registry: scoped session rows plus the session read cache form one guarded boundary (every write revalidates scope membership before touching the cache). Archival row updates are already extracted into ScopedChatArchiver and envelopes into ScopedChatSessionCodec; a further split would thread the same two maps and persist path through another interface without separating concerns."
+    },
+    {
+      "path": "src/Application/Persistence/Repositories/ChatRepository.ts",
+      "className": "ChatRepository",
+      "maxLines": 320,
+      "reason": "Chat repository: session/message/tool-event operations form one transaction boundary (commitMessage/updateMessage) plus their reads, and every method shares requireSession and the explicit-cascade delete. Archival row updates and scoped reads are already extracted as far as they go (ScopedChatArchiver/ScopedChatSessionCodec), and a further split would duplicate the guarded port across partial classes."
+    },
+    {
+      "path": "src/Application/Persistence/Models/ProviderRowMapper.ts",
+      "className": "ProviderRowMapper",
+      "maxLines": 275,
+      "reason": "Provider row decoder: profile/model/cache-state mapping plus the capability-JSON parsers all decode the same provider_models schema and share the capability normalizers. Only slightly over the class guideline. Cap raised 270 to 275: the nested-ternary rewrite into named booleans plus if/else added 2 lines with no logic change."
+    },
+    {
+      "path": "src/Application/Projects/ProjectFiles/Models/ProjectAutosaveCoordinator.ts",
+      "className": "ProjectAutosaveCoordinator",
+      "maxLines": 340,
+      "reason": "Revision-driven autosave state machine: debounce + max-latency timers, single-flight in-flight/pending revisions, external-conflict pause and persistence status all share the same timer/in-flight/conflict state. Timings config, dependencies interface and status type are already extracted; a further split would thread the same four mutable fields through extra interfaces without separating concerns."
+    },
+    {
+      "path": "src/Application/Projects/ProjectFiles/Models/ProjectFileServiceFactory.ts",
+      "className": "ProjectFileServiceFactory",
+      "maxLines": 520,
+      "reason": "Single-file project service: transaction coordinator wiring, canonical persistence host, autosave coordinator, recovery scheduling/retirement and the revision/persisted event fan-out all close over the same coordinator/persistence/autosave/recovery closures. Persistence state, autosave scheduling and recovery scheduling are already extracted into ProjectFilePersistence/ProjectAutosaveCoordinator/ProjectRecoveryServiceFactory; a further split would thread the same collaborators through another interface without separating concerns."
+    },
+    {
+      "path": "src/Application/Projects/ProjectFiles/Models/FrameCrudService.ts",
+      "className": "FrameCrudService",
+      "maxLines": 335,
+      "reason": "Frame mutation facade: create/duplicate/rename/delete/reorder plus SVG-import creation all share the same pack lookup, frame-limit guard, placement-policy call, push-chain rect propagation and single-commit construction. Placement solving itself is already extracted into FramePlacementPolicy; splitting the import variant out would duplicate the commit assembly without separating concerns. Cap raised 330 to 335: the map-ternary rewrite into block bodies added 2 lines with no logic change."
+    },
+    {
+      "path": "src/Application/Agents/Tools/NoSvgToolExecutorFactory.ts",
+      "className": "NoSvgToolExecutorFactory",
+      "maxLines": 270,
+      "reason": "One shared execution pipeline for chat and MCP tool calls (stale-context refusal, embedded-image token restore/elision, validation, cancellation, revision events, recording) inside a single closure over the same hooks and per-call state. Splitting the steps would scatter that shared state across helpers and risk transport parity; only slightly over the guideline."
+    },
+    {
+      "path": "src/Views/Models/Chat/Runtime/PiTurnEventHandler.ts",
+      "className": "PiTurnEventHandler",
+      "maxLines": 260,
+      "reason": "Turn-event reducer over one outcome/failure surface: stream deltas, tool calls, usage, the kept turn replay, errors and abort all converge on the same outcome/failure fields and emit path. A few lines over the guideline after the enforced blank lines and the replay case; splitting the reducer would scatter the outcome transitions it exists to centralize."
+    }
+  ]
+}

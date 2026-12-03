@@ -1,0 +1,33 @@
+{
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close",
+    "apply": "Apply"
+  },
+  "count": {
+    "documents_one": "{{count}} document",
+    "documents_other": "{{count}} documents",
+    "layers_one": "{{count}} layer",
+    "layers_other": "{{count}} layers",
+    "selected_one": "{{count}} item selected",
+    "selected_other": "{{count}} items selected"
+  },
+  "rail": {
+    "showCaptions": "Show labels",
+    "hideCaptions": "Hide labels",
+    "captions": {
+      "projects": "Projects",
+      "canvas": "Canvas",
+      "project": "Project",
+      "files": "Files",
+      "agent": "Agent",
+      "providers": "Providers",
+      "skills": "Skills",
+      "servers": "Servers",
+      "mcpMode": "MCP mode",
+      "settings": "Settings",
+      "about": "About"
+    }
+  }
+}

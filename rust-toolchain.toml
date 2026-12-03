@@ -1,0 +1,7 @@
+[toolchain]
+# Deterministic Rust toolchain for the NoSVG Tauri crate. Pinned so CI-less
+# local gates stay reproducible. Do not switch this to a floating `stable`
+# channel.
+channel = "1.96.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

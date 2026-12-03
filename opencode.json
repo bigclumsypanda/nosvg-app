@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "tauri-test": {
+      "type": "local",
+      "command": ["npx", "-y", "@hypothesi/tauri-mcp-server"]
+    },
+    "shadcn": {
+      "type": "local",
+      "command": ["npx", "shadcn@latest", "mcp"]
+    }
+  }
+}

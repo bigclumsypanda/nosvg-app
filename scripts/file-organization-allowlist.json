@@ -1,0 +1,10 @@
+{
+  "//": "Exceptions to the one-declaration-kind-per-file rule of check-file-organization.mjs. Delete an entry once its file is split.",
+  "entries": [
+    {
+      "path": "src/Infrastructure/Native/Mock/Models/MockNativeBridge.ts",
+      "kinds": ["const", "type/interface/enum"],
+      "reason": "Deliberate exception, not debt: the TS mixin pattern requires the `MockNativeBridge` interface merge to stay in the same file as the class, the `Object.assign(prototype, ...)` wiring is the class's runtime composition, and the co-located completeness-proof types verify that wiring. The `export ... from ...` lines are barrel re-exports consumed via this path. Splitting churns imports with zero gate benefit."
+    }
+  ]
+}

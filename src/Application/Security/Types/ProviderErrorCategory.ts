@@ -1,0 +1,18 @@
+export type ProviderErrorCategory =
+  | "authentication"
+  | "authorization"
+  | "rate_limit"
+  | "unknown_model"
+  | "unsupported_capability"
+  | "invalid_request"
+  | "context_limit"
+  | "output_limit"
+  | "timeout"
+  | "connectivity"
+  | "tls"
+  | "stream_interrupted"
+  | "malformed"
+  | "server_error"
+  | "cancellation"
+  | "local_offline"
+  | "unknown";

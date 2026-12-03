@@ -1,0 +1,118 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NoSVG",
+  "version": "0.5.0",
+  "identifier": "app.nosvg.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev:web",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build:web",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "NoSVG",
+        "width": 960,
+        "height": 680,
+        "visible": false,
+        "minWidth": 800,
+        "minHeight": 600,
+        "maximizable": true,
+        "resizable": true,
+        "center": true,
+        "decorations": false,
+        "transparent": true
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": ["'self'"],
+        "script-src": ["'self'"],
+        "style-src": ["'self'"],
+        "img-src": ["'self'", "data:", "blob:"],
+        "font-src": ["'self'", "data:"],
+        "connect-src": ["'self'", "ipc:", "http://ipc.localhost"],
+        "object-src": ["'none'"],
+        "base-uri": ["'none'"],
+        "frame-src": ["'none'"],
+        "frame-ancestors": ["'none'"],
+        "form-action": ["'none'"]
+      },
+      "devCsp": {
+        "default-src": ["'self'"],
+        "script-src": ["'self'"],
+        "style-src": ["'self'", "'unsafe-inline'"],
+        "img-src": ["'self'", "data:", "blob:"],
+        "font-src": ["'self'", "data:"],
+        "connect-src": [
+          "'self'",
+          "ipc:",
+          "http://ipc.localhost",
+          "http://localhost:1420",
+          "ws://localhost:1420",
+          "ws://localhost:1421"
+        ],
+        "object-src": ["'none'"],
+        "base-uri": ["'none'"],
+        "frame-src": ["'none'"],
+        "frame-ancestors": ["'none'"],
+        "form-action": ["'none'"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "publisher": "Andrii Plaksin",
+    "copyright": "Copyright © 2026 Andrii Plaksin",
+    "license": "MIT",
+    "homepage": "https://github.com/bigclumsypanda/nosvg-app",
+    "category": "GraphicsAndDesign",
+    "shortDescription": "AI-first SVG generator and editor",
+    "longDescription": "NoSVG is a desktop, AI-first SVG generator and editor by Andrii Plaksin: you work with semantic layers, parameters and chat, and the agent edits the artwork through precise tools.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["nosvg"],
+        "mimeType": "application/x-nosvg",
+        "name": "NoSVG document",
+        "role": "Editor",
+        "rank": "Owner",
+        "exportedType": {
+          "identifier": "app.nosvg.desktop.document",
+          "conformsTo": ["public.data"]
+        }
+      }
+    ],
+    "windows": {
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "https://timestamp.digicert.com",
+      "signCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/sign-windows.ps1 %1"
+    },
+    "macOS": {
+      "signingIdentity": "-"
+    },
+    "resources": ["../LICENSE.txt", "../THIRD_PARTY_NOTICES.txt"]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ2N0Y2MjkxNTM5NjA3NEMKUldSTUI1WlRrV0ovMW5hUFRhS1M2RGtobTdTbUdjTGhFcVBLU3pCTjdHZ1FYT09FMUlJa05xWnMK",
+      "endpoints": [
+        "https://github.com/bigclumsypanda/nosvg-app/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

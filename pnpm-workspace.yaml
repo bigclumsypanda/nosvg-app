@@ -1,0 +1,13 @@
+allowBuilds:
+  "@google/genai": false
+  dprint: true
+  edgedriver: false
+  esbuild: true
+  geckodriver: false
+  protobufjs: false
+  unrs-resolver: true
+# Only these dependencies may run install scripts.
+onlyBuiltDependencies:
+  - dprint
+  - esbuild
+  - unrs-resolver

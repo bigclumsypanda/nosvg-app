@@ -1,0 +1,15 @@
+export const EDITOR_LAYOUT_LIMITS = {
+  compactWidth: 960,
+  minimumEditorWidth: 760,
+  minimumCenterWidth: 320,
+  minimumLayersWidth: 180,
+  minimumInspectorWidth: 220,
+  minimumPreviewHeight: 280,
+  minimumComposerHeight: 320,
+  minimumLayersPercent: 14,
+  maximumLayersPercent: 35,
+  minimumInspectorPercent: 16,
+  maximumInspectorPercent: 36,
+  minimumPreviewPercent: 42,
+  maximumPreviewPercent: 76,
+} as const;

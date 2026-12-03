@@ -1,0 +1,13 @@
+export const CAMERA_ANIMATION_DURATION_MS = 350;
+
+export const CAMERA_ZOOM_STEP_DURATION_MS = 150;
+
+export const CAMERA_FIT_PADDING_PX = 48;
+
+export const CAMERA_FIT_LABEL_HEIGHT_PX = 28;
+
+export const CAMERA_FIT_TOOLBAR_RESERVE_PX = 40;
+
+export const CAMERA_FIT_MAX_ZOOM = 2;
+
+export const CAMERA_INITIAL_FOCUS_SETTLE_MS = 300;

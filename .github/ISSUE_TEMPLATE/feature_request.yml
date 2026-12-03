@@ -1,0 +1,18 @@
+name: Idea
+description: Something NoSVG could do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you want to do
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How it could work
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do instead today

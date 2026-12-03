@@ -1,0 +1,32 @@
+{
+  "character": {
+    "regions": 5,
+    "sceneBytes": 214,
+    "ssim": 0.932
+  },
+  "character-jpeg": {
+    "regions": 9,
+    "sceneBytes": 319,
+    "ssim": 0.893
+  },
+  "inked": {
+    "regions": 27,
+    "sceneBytes": 1055,
+    "ssim": 0.76
+  },
+  "lineart": {
+    "regions": 8,
+    "sceneBytes": 320,
+    "ssim": 0.95
+  },
+  "logo": {
+    "regions": 4,
+    "sceneBytes": 176,
+    "ssim": 0.707
+  },
+  "sprite": {
+    "regions": 2,
+    "sceneBytes": 98,
+    "ssim": 0.873
+  }
+}

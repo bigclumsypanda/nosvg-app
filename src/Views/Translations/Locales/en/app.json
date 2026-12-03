@@ -1,0 +1,115 @@
+{
+  "name": "NoSVG",
+  "shell": {
+    "version": "Version {{version}}",
+    "health": "Native: {{status}}"
+  },
+  "theme": {
+    "switchTo": "Switch to {{theme}} theme"
+  },
+  "help": {
+    "welcomeTour": "Welcome tour"
+  },
+  "about": {
+    "button": "About NoSVG",
+    "version": "Version {{version}}",
+    "copyright": "© {{year}} {{holder}}. Released under the MIT License.",
+    "openSource": "NoSVG is free and open source under the MIT License: use it, change it, and share it. The license and third-party notices go with every copy.",
+    "license": "License",
+    "thirdParty": "Third-party licenses",
+    "tagline": "An AI-first SVG generator and editor: you work with semantic layers, parameters and chat, the agent edits the artwork through precise tools.",
+    "legalTitle": "Legal",
+    "legalDescription": "Application license, third-party notices, and release information.",
+    "versionLabel": "Version",
+    "copyrightHolder": "Copyright holder",
+    "licenseHint": "The terms NoSVG is provided under.",
+    "thirdPartyHint": "Licenses of the open-source components inside NoSVG.",
+    "errorLogHint": "Errors recorded on this computer, handy for bug reports.",
+    "openSourceTitle": "Free and open source"
+  },
+  "support": {
+    "title": "Support NoSVG",
+    "description": "Ways to support NoSVG's development. Each link opens in your browser.",
+    "intro": "NoSVG is free, and it is built by one developer. If it saves you time or you enjoy using it, you can support its development on any of these platforms. Every contribution helps keep NoSVG free and moving forward.",
+    "thanks": "Thank you — it genuinely makes a difference.",
+    "openFailed": "Could not open the browser. You can visit {{url}} directly.",
+    "platforms": {
+      "tipeee": "One-time or monthly tips, with rewards for supporters.",
+      "kofi": "Buy a coffee: a one-off donation, no account needed.",
+      "patreon": "Become a monthly patron and follow development updates."
+    }
+  },
+  "legal": {
+    "loading": "Loading legal text…"
+  },
+  "errorLog": {
+    "button": "Error log",
+    "title": "Error log",
+    "empty": "No errors logged. If something goes wrong, it will appear here.",
+    "levels": {
+      "error": "Error",
+      "warn": "Warning"
+    }
+  },
+  "window": {
+    "controls": "Window controls",
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "enterFullscreen": "Enter Full Screen",
+    "exitFullscreen": "Exit Full Screen",
+    "close": "Close window",
+    "actionFailed": "The window action could not be completed."
+  },
+  "updates": {
+    "title": "Updates",
+    "description": "NoSVG gets new versions from its public releases. Every package is signature-checked before it is installed.",
+    "automatic": "Update automatically",
+    "automaticHint": "Downloads new versions in the background as soon as they are out. Either way NoSVG checks for them and offers each one; nothing is installed until you restart.",
+    "automaticSaveFailed": "The update setting could not be saved; it applies until NoSVG closes.",
+    "currentVersion": "Installed version",
+    "whatsNew": "What's new in {{version}}",
+    "published": "Released {{date}}",
+    "openLinkFailed": "Could not open the browser. You can visit {{url}} directly.",
+    "readyToast": "NoSVG {{version}} is ready to install.",
+    "availableToast": "NoSVG {{version}} is available.",
+    "indicator": {
+      "available": "Update available",
+      "ready": "Restart to update",
+      "installing": "Updating…",
+      "later": "Later"
+    },
+    "actions": {
+      "check": "Check for updates",
+      "download": "Download",
+      "install": "Restart to update",
+      "releasePage": "Open release page",
+      "retry": "Try again"
+    },
+    "status": {
+      "idle": "Not checked for updates yet",
+      "checking": "Checking for updates…",
+      "upToDate": "NoSVG is up to date",
+      "unsupported": "No automatic update for this system yet",
+      "available": "Version {{version}} is available",
+      "downloading": "Downloading version {{version}}…",
+      "ready": "Version {{version}} is ready to install",
+      "installing": "Installing version {{version}}…",
+      "checkFailed": "Couldn't check for updates",
+      "downloadFailed": "Couldn't download version {{version}}",
+      "installFailed": "Couldn't install version {{version}}"
+    },
+    "detail": {
+      "lastChecked": "Last checked at {{time}}.",
+      "unsupported": "New versions for this system are published on the release page.",
+      "manual": "This copy of NoSVG cannot update itself. Download the new version from the release page.",
+      "available": "It downloads in the background and installs when you restart.",
+      "ready": "NoSVG restarts to finish. You will be asked about unsaved changes first.",
+      "readyElevated": "NoSVG restarts to finish. Your system will ask for an administrator password.",
+      "installing": "NoSVG restarts in a moment.",
+      "installingElevated": "Confirm the administrator prompt to continue.",
+      "network": "Check your internet connection and try again.",
+      "installFailed": "The installation was canceled or did not finish. Your current version keeps working."
+    }
+  }
+}

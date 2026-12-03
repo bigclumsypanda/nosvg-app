@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "engineCompatibilityKey": "resvg-0.50.0+usvg-0.50.0",
+  "comparison": {
+    "meanAbsChannelBudget": 2,
+    "meanLumaBudget": 2,
+    "maxChannelDelta": 16,
+    "changedPixelRatioBudget": 0.02,
+    "changedPixelDelta": 8
+  },
+  "fixtures": [
+    {
+      "id": "small",
+      "file": "small.svg",
+      "baseline": "baselines/small.png",
+      "width": 160,
+      "height": 120,
+      "maxInputBytes": 24576,
+      "maxPixels": 19200,
+      "subtreeLayerId": "small-card",
+      "semanticLayers": [
+        {
+          "id": "small-card",
+          "name": "Small card",
+          "parameters": [
+            {
+              "id": "small-card-color",
+              "kind": "color",
+              "element": "small-card-body",
+              "attribute": "fill"
+            },
+            {
+              "id": "small-card-opacity",
+              "kind": "opacity",
+              "element": "small-card-body",
+              "attribute": "opacity"
+            }
+          ]
+        },
+        { "id": "small-accent", "name": "Small accent", "parameters": [] },
+        { "id": "small-label", "name": "Small label", "parameters": [] }
+      ],
+      "coverage": [
+        "gradients",
+        "clips",
+        "masks",
+        "filters",
+        "nested transforms",
+        "semantic parameters",
+        "text/font warnings",
+        "subtree export"
+      ]
+    },
+    {
+      "id": "medium",
+      "file": "medium.svg",
+      "baseline": "baselines/medium.png",
+      "width": 512,
+      "height": 384,
+      "maxInputBytes": 65536,
+      "maxPixels": 196608,
+      "subtreeLayerId": "medium-dashboard",
+      "semanticLayers": [
+        {
+          "id": "medium-dashboard",
+          "name": "Medium dashboard",
+          "parameters": [
+            {
+              "id": "medium-dashboard-accent",
+              "kind": "color",
+              "element": "medium-accent",
+              "attribute": "fill"
+            }
+          ]
+        },
+        { "id": "medium-panel-left", "name": "Medium left panel", "parameters": [] },
+        { "id": "medium-panel-right", "name": "Medium right panel", "parameters": [] },
+        { "id": "medium-caption", "name": "Medium caption", "parameters": [] }
+      ],
+      "coverage": [
+        "gradients",
+        "clips",
+        "masks",
+        "filters",
+        "nested transforms",
+        "semantic parameters",
+        "text/font warnings",
+        "subtree export"
+      ]
+    },
+    {
+      "id": "large",
+      "file": "large.svg",
+      "baseline": "baselines/large.png",
+      "width": 1024,
+      "height": 768,
+      "maxInputBytes": 131072,
+      "maxPixels": 786432,
+      "subtreeLayerId": "large-board",
+      "semanticLayers": [
+        {
+          "id": "large-board",
+          "name": "Large board",
+          "parameters": [
+            {
+              "id": "large-board-opacity",
+              "kind": "opacity",
+              "element": "large-board-surface",
+              "attribute": "opacity"
+            }
+          ]
+        },
+        { "id": "large-grid", "name": "Large grid", "parameters": [] },
+        { "id": "large-status", "name": "Large status", "parameters": [] },
+        { "id": "large-title", "name": "Large title", "parameters": [] }
+      ],
+      "coverage": [
+        "gradients",
+        "clips",
+        "masks",
+        "filters",
+        "nested transforms",
+        "semantic parameters",
+        "text/font warnings",
+        "subtree export"
+      ]
+    }
+  ]
+}

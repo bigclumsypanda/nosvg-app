@@ -1,0 +1,1 @@
+export const PI_MODEL_DISCOVERY_TIMEOUT_MS = 5_000;

@@ -1,0 +1,15 @@
+export const WELCOME_TOUR_ART_PALETTE = {
+  body: "#E5483B",
+  trafficBody: "#2F9E8F",
+  stripe: "#F8F4EA",
+  glass: "#22303F",
+  tire: "#1F1F22",
+  light: "#FFD45C",
+  tailLight: "#A61E16",
+  spoiler: "#2C2C30",
+  plate: "#F8F4EA",
+  plateText: "#1F1F22",
+  cone: "#F07A2A",
+  coneStripe: "#F8F4EA",
+  coneBase: "#3A3A3E",
+} as const;

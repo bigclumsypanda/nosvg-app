@@ -1,0 +1,290 @@
+{
+  "title": "Settings",
+  "subtitle": "Theme and scale apply to the whole app and never touch your documents.",
+  "interfaceTitle": "Interface",
+  "welcomeTour": {
+    "label": "Welcome tour",
+    "description": "Eight short steps through NoSVG: models and MCP, the agent, packs, frames and layers, parameters and your project files.",
+    "open": "Show the tour"
+  },
+  "theme": {
+    "label": "Theme",
+    "description": "System follows your operating system appearance.",
+    "options": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "scale": {
+    "label": "Interface scale",
+    "value": "{{percent}}%",
+    "reset": "Reset to 100%",
+    "description": "Makes all text and controls larger or smaller, from 80% to 150%."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "Announce finished and failed agent runs while you work elsewhere. Canceled runs never announce.",
+    "enabled": "Agent announcements",
+    "enabledHint": "Finished and failed runs announce through the channels below.",
+    "disabledHint": "Announcements are off: runs finish silently.",
+    "system": "System notification",
+    "systemDescription": "Show an OS notification-center entry when a run finishes or fails.",
+    "sound": "Sound",
+    "soundDescription": "Play a short chime when a run finishes or fails.",
+    "doneTitle": "Your answer is ready",
+    "doneBody": "The agent finished its run.",
+    "errorTitle": "Agent run failed",
+    "errorBody": "The run failed: {{message}}",
+    "unknownError": "unknown error"
+  },
+  "diagnostics": {
+    "title": "Diagnostics",
+    "description": "Export app versions, non-secret settings, and redacted logs for support. Credentials, prompts, and references are excluded.",
+    "export": "Export diagnostics",
+    "exporting": "Preparing diagnostics…",
+    "exported": "Diagnostics bundle saved.",
+    "failed": "Diagnostics could not be exported."
+  },
+  "provider": {
+    "title": "Connected providers",
+    "description": "Configure hosted or local AI access. Credentials are stored securely and never shown again.",
+    "loading": "Loading provider profiles…",
+    "empty": "No provider profiles configured yet.",
+    "loadFailed": "Provider profiles could not be loaded.",
+    "defaultModel": {
+      "title": "Default model",
+      "description": "The model every new chat starts with. You can still switch models inside a chat.",
+      "hint": "Existing chats keep the model they were using.",
+      "placeholder": "First enabled model",
+      "context": "{{tokens}} context"
+    },
+    "kinds": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google": "Google",
+      "codex": "ChatGPT subscription",
+      "openai-compatible": "OpenAI-compatible server",
+      "local": "Local server"
+    },
+    "credential": {
+      "configured": "Credential configured",
+      "missing": "Not signed in yet",
+      "notRequired": "No key needed"
+    },
+    "connection": {
+      "label": "Connection"
+    },
+    "models": {
+      "title": "Models",
+      "neverRefreshed": "Not refreshed yet",
+      "lastRefreshed": "Last refreshed: {{timestamp}}",
+      "manualLabel": "Add a model ID manually",
+      "manualDescription": "Manual model IDs remain available when discovery is unavailable or incomplete.",
+      "manualPlaceholder": "vendor/model-name or local-model",
+      "manualRequired": "Enter a model ID.",
+      "manualUnavailable": "Manual model entry is unavailable in this provider service.",
+      "addManual": "Add model",
+      "adding": "Adding…",
+      "refreshing": "Refreshing…",
+      "searchLabel": "Search models",
+      "searchPlaceholder": "Filter by model ID, name, or owner",
+      "owner": "Owner: {{owner}}",
+      "manual": "Manual",
+      "manualHint": "Added by hand: kept even when the provider does not list it.",
+      "notDiscovered": "Not currently discovered",
+      "default": "Default",
+      "isDefault": "New chats start with this model",
+      "makeDefault": "Start new chats with {{name}}",
+      "setDefault": "Set default",
+      "settingDefault": "Setting…",
+      "removeManual": "Remove {{name}}, added by hand (it stays while the provider lists it)",
+      "removing": "Removing…",
+      "empty": "No models were discovered. Add a model ID manually.",
+      "noMatches": "No models match this search.",
+      "showing": "Showing {{visible}} of {{total}} matching models.",
+      "actionFailed": "The model action failed. Try again.",
+      "refreshFailed": "Model refresh failed: {{message}}",
+      "settingsHint": "Set the real context window and output ceiling for each model, and how the endpoint controls reasoning. Unknown metadata falls back to a safe default.",
+      "advancedTitle": "Advanced model settings",
+      "contextWindowLabel": "Context window",
+      "contextWindowPlaceholder": "e.g. 8192",
+      "maxOutputLabel": "Max output tokens",
+      "maxOutputPlaceholder": "e.g. 4096",
+      "reasoningModeLabel": "Reasoning",
+      "reasoningModes": {
+        "none": "Not supported",
+        "effort": "Native effort",
+        "budget": "Token budget"
+      },
+      "budgetFieldLabel": "Budget field",
+      "budgetFields": {
+        "thinking_budget_tokens": "llama.cpp · thinking_budget_tokens",
+        "thinking_budget": "Qwen/SGLang · thinking_budget",
+        "thinking_token_budget": "vLLM · thinking_token_budget"
+      },
+      "settingsSaved": "Saved",
+      "settingsFailed": "The model settings could not be saved.",
+      "settingsDetectedHint": "Reasoning settings were detected from the endpoint. Change them if this model does not support reasoning.",
+      "columnModel": "Model",
+      "columnEnabled": "Enabled",
+      "toggle": "Show {{name}} in chat",
+      "toggleAll": "Show all listed models in chat",
+      "reasoningCapable": "Supports reasoning"
+    },
+    "capabilities": {
+      "title": "Capabilities",
+      "tools": "Tool calling",
+      "images": "Image input",
+      "context": "Context window",
+      "output": "Maximum output",
+      "unknownLimit": "Unknown",
+      "available": "Available",
+      "assumedAvailable": "Available by default",
+      "unsupported": "Unsupported",
+      "advanced": "Advanced capability details",
+      "lastVerified": "Last verified: {{timestamp}}",
+      "toolsOverride": "Tool-calling override",
+      "imagesOverride": "Image-input override",
+      "verify": "Verify",
+      "verifying": "Verifying…",
+      "reset": "Reset overrides",
+      "resetting": "Resetting…",
+      "unavailable": "Capability controls are unavailable in this runtime.",
+      "states": {
+        "yes": "Yes",
+        "no": "No",
+        "unknown": "Unknown"
+      },
+      "sources": {
+        "provider": "Provider metadata",
+        "probe": "Safe probe",
+        "builtin": "Built-in",
+        "override": "User override",
+        "unknown": "Unknown",
+        "default": "Automatic",
+        "user": "User override"
+      }
+    },
+    "status": {
+      "checking": "Checking…",
+      "verified": "Verified",
+      "failed": "Failed",
+      "unverified": "Unverified",
+      "offline": "Unavailable"
+    },
+    "offline": {
+      "description": "The last provider request was unavailable. Manual editing, import/export, saving and Undo remain available."
+    },
+    "auth": {
+      "openBrowser": "Open the authorization page in your browser, then return here.",
+      "manualCodePrompt": "The browser did not return here automatically. Paste the full redirect URL or the authorization code.",
+      "manualCodePlaceholder": "code or https://…",
+      "deviceCode": "Enter the code {{code}} on the verification page.",
+      "submit": "Continue",
+      "saveKey": "Save",
+      "close": "Close",
+      "waiting": "Waiting for the provider…",
+      "cancel": "Cancel",
+      "completed": "Signed in successfully.",
+      "cancelled": "Sign-in was canceled.",
+      "unsupported": "This subscription login is not available in this build yet. API-key providers continue to work.",
+      "subscription": "Subscription"
+    },
+    "diagnostics": "Show redacted diagnostics",
+    "actions": {
+      "add": "Add provider",
+      "edit": "Edit",
+      "delete": "Delete",
+      "testConnection": "Test connection",
+      "refreshModels": "Refresh models",
+      "removeCredential": "Remove credential",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…"
+    },
+    "delete": {
+      "confirm": "Delete {{name}}?",
+      "description": "This removes the local profile, cached models, and its secure credential. It does not affect the remote provider account or resources.",
+      "confirmAction": "Delete profile"
+    },
+    "form": {
+      "createTitle": "Add an AI provider",
+      "editTitle": "Edit AI provider",
+      "chooseHint": "Pick where your models come from. A known provider needs no address: only its key or a sign-in.",
+      "change": "All providers",
+      "serverTitle": "Your own server",
+      "endpoint": "Endpoint",
+      "name": "Name",
+      "namePlaceholder": "For example: LM Studio on my PC",
+      "nameHint": "Shown in the chat's model picker.",
+      "signInWith": "Sign in with",
+      "browserChoice": "Sign in with {{name}}",
+      "apiKey": "API key",
+      "apiKeyPlaceholder": "Paste the key",
+      "apiKeyHint": "Kept in the system's secure store and never shown again. You can also add it after saving.",
+      "getKey": "Get a key",
+      "subscriptionHint": "Your browser opens next: sign in with your {{account}} account and come back here. No API key is needed.",
+      "browserHint": "Your browser opens next: sign in to {{name}} and NoSVG receives a key you can revoke in your account there.",
+      "serverUrl": "Server address",
+      "serverUrlHint": "Any OpenAI-compatible API, usually ending in /v1. A server on this computer may use http and needs no key; elsewhere use https.",
+      "serverKey": "API key (optional)",
+      "serverKeyHint": "Leave empty for LM Studio, Ollama and other servers that ask for no key.",
+      "add": "Add",
+      "addAndSignIn": "Add and sign in",
+      "nameRequired": "Enter a name and an address."
+    },
+    "signIn": {
+      "api-key": "API key",
+      "browser": "Browser sign-in",
+      "subscription": "Subscription",
+      "none": "No key"
+    },
+    "presets": {
+      "openai": {
+        "description": "GPT models with an API key from the OpenAI platform."
+      },
+      "anthropic": {
+        "description": "Claude models with an API key from the Claude console."
+      },
+      "google": {
+        "description": "Gemini models with a free or paid key from Google AI Studio."
+      },
+      "chatgpt": {
+        "description": "Your ChatGPT Plus or Pro subscription, signed in through the browser. No API key.",
+        "account": "ChatGPT Plus or Pro"
+      },
+      "xai": {
+        "description": "Grok models with an API key or your SuperGrok / X Premium subscription.",
+        "account": "SuperGrok or X Premium"
+      },
+      "openrouter": {
+        "description": "Hundreds of models from every lab through one account."
+      },
+      "deepseek": {
+        "description": "DeepSeek's own models at low prices."
+      },
+      "mistral": {
+        "description": "Mistral's models, hosted in Europe."
+      },
+      "moonshot": {
+        "description": "Kimi models from Moonshot AI."
+      },
+      "groq": {
+        "description": "Open models on very fast inference hardware."
+      },
+      "together": {
+        "description": "Open models such as Llama, Qwen and DeepSeek on Together's cloud."
+      },
+      "opencode-go": {
+        "description": "Your OpenCode Go plan: open models for a flat monthly price."
+      },
+      "opencode-zen": {
+        "description": "OpenCode's pay-as-you-go gateway to tested models."
+      },
+      "server": {
+        "description": "{{servers}} or any other OpenAI-compatible server, on this computer or elsewhere."
+      }
+    }
+  }
+}

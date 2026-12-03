@@ -1,0 +1,1 @@
+export const INSPECTOR_STATUS_NOTICE_MS = 4000;

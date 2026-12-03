@@ -1,0 +1,45 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-window",
+  "description": "Capability set for the NoSVG main window. Least privilege by design: the only granted plugin permissions are the four SQL identifiers the metadata-store port needs (load/select/execute/close on SQLite), the HTTP fetch permission used by the provider transport, and the debug-only mcp-bridge automation surface (registered in Rust only under cfg(debug_assertions), so release builds never expose it). Provider destinations are still validated in the application wrapper and approved-origin redirects are followed manually. App-owned commands (app.metadata, app.health, app.database_info, document.*, appdata.*, db.transaction, secure.*) are not ACL-gated — they are protected by the application service layer, the native PathGuard and the narrow secure-store command surface instead. The Stronghold plugin is registered but its commands are deliberately NOT granted: the webview reaches credentials only through the narrow secure.* commands (get/has/set/delete provider credential, where `has` is a presence probe that never returns the secret), and no vault password ever crosses IPC. Any other core/plugin permission required by a feature must be added here deliberately and approved in the capabilities regression test allowlist.",
+  "windows": ["main"],
+  "permissions": [
+    "sql:allow-load",
+    "sql:allow-select",
+    "sql:allow-execute",
+    "sql:allow-close",
+    "core:event:default",
+    "core:window:allow-close",
+    "core:window:allow-destroy",
+    "core:window:allow-internal-toggle-maximize",
+    "core:window:allow-is-maximized",
+    "core:window:allow-is-fullscreen",
+    "core:window:allow-is-focused",
+    "core:window:allow-minimize",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-set-maximizable",
+    "core:window:allow-set-resizable",
+    "core:window:allow-set-size",
+    "core:window:allow-show",
+    "core:window:allow-start-dragging",
+    "core:window:allow-start-resize-dragging",
+    "core:window:allow-toggle-maximize",
+    "core:webview:allow-set-webview-zoom",
+    "clipboard-manager:allow-read-image",
+    "clipboard-manager:allow-read-text",
+    "notification:allow-request-permission",
+    "notification:allow-is-permission-granted",
+    "core:image:allow-rgba",
+    "core:image:allow-size",
+    "core:resources:allow-close",
+    "mcp-bridge:default",
+    {
+      "identifier": "http:default",
+      "allow": [
+        { "url": "https://*/*" },
+        { "url": "http://localhost:*/*" },
+        { "url": "http://127.0.0.1:*/*" }
+      ]
+    }
+  ]
+}

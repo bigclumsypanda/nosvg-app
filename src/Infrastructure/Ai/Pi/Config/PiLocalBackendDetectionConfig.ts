@@ -1,0 +1,1 @@
+export const PI_LOCAL_BACKEND_DETECT_TIMEOUT_MS = 1_500;

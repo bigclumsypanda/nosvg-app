@@ -1,0 +1,164 @@
+{
+  "title": "Welcome back",
+  "searchLabel": "Search documents",
+  "searchPlaceholder": "Search projects…",
+  "clearSearch": "Clear search",
+  "actionsLabel": "Workspace actions",
+  "openDocument": "Open document",
+  "openProject": "Open project",
+  "dropUnsupported": "Unsupported dropped files: {{names}}.",
+  "dropQueued": "Only the first supported file was opened; {{count}} more are waiting.",
+  "importSummary": "Imported SVG as {{layers}}. {{warnings}}",
+  "importWarnings_one": "{{count}} warning: {{warnings}}",
+  "importWarnings_other": "{{count}} warnings: {{warnings}}",
+  "noImportWarnings": "No compatibility or security warnings.",
+  "dropFailed": "The dropped file could not be opened.",
+  "unsupportedFileType": "This file type cannot be opened or imported.",
+  "exportWarnings_one": "{{count}} warning: {{warnings}}",
+  "exportWarnings_other": "{{count}} warnings: {{warnings}}",
+  "exportedAsset": "Exported {{format}} to {{path}}.",
+  "exportedAssetWithWarnings": "Exported {{format}} to {{path}} with {{warnings}}.",
+  "assetExportFailed": "The {{format}} asset could not be exported.",
+  "newDocument": {
+    "action": "New document",
+    "title": "New NoSVG document",
+    "standaloneDescription": "Choose the canvas settings for a new project. It stays in memory until you save it.",
+    "projectDescription": "Choose the canvas settings for a new project in {{project}}. It stays in memory until you save it.",
+    "name": "Name",
+    "width": "Width (px)",
+    "height": "Height (px)",
+    "unit": "px",
+    "presets": {
+      "label": "Canvas size",
+      "square512": "512 × 512",
+      "square1024": "1024 × 1024",
+      "landscape1920": "1920 × 1080",
+      "square1080": "1080 × 1080",
+      "custom": "Custom"
+    },
+    "create": "Create document",
+    "defaultName": "Untitled asset",
+    "validation": {
+      "width": "Enter a whole width in pixels (1 or more).",
+      "height": "Enter a whole height in pixels (1 or more)."
+    }
+  },
+  "searchResults": "Search results",
+  "searching": "Searching…",
+  "thumbnail": "Document thumbnail",
+  "thumbnailPlaceholder": "Document thumbnail placeholder",
+  "lastEdited": "Edited {{date}}",
+  "notEdited": "Not edited yet",
+  "dateUnavailable": "Last edit date unavailable",
+  "open": "Open",
+  "reveal": "Show in folder",
+  "revealMac": "Show in Finder",
+  "revealWindows": "Show in Explorer",
+  "remove": "Remove",
+  "locate": "Locate file",
+  "unavailable": "Unavailable",
+  "unavailableRecents": "Unavailable recents",
+  "unavailableRecentsDetail": "These files moved or their project path is missing.",
+  "projects": "Projects",
+  "newProject": "New project",
+  "tour": "Take the tour",
+  "projectName": "Project name",
+  "projectNamePlaceholder": "e.g. Marketing icons",
+  "projectCreateDetail": "A single portable .nosvg file holds the project: packs, frames and portable settings.",
+  "createProject": "Create project",
+  "cancel": "Cancel",
+  "revealFailed": "Could not show {{name}} in its folder.",
+  "openFailed": "Could not open {{name}}. The file was left in the index.",
+  "relinkedDocument": "{{name}} was relinked.",
+  "locateFailed": "That file could not be relinked. Choose the matching .nosvg document.",
+  "removed": "{{name}} was removed from recents.",
+  "removeFailed": "Could not remove {{name}} from recents.",
+  "removeConfirmTitle": "Remove from recent projects?",
+  "removeConfirmDetail": "{{name}} will disappear from this list. The project file will remain on your device.",
+  "removeConfirm": "Remove project",
+  "projectOpenFailed": "Could not open project {{name}}.",
+  "projectCreated": "Project {{name}} was created.",
+  "projectCreateFailed": "Could not create the project.",
+  "noProjects": "No projects yet",
+  "noProjectsDetail": "Create a project to keep related NoSVG assets together.",
+  "noResults": "No matching documents",
+  "noResultsDetail": "Nothing in the local index matches “{{query}}”.",
+  "indexUnavailable": "The local index is unavailable. Artwork files are safe; search and recents will return when storage is ready.",
+  "untitledProject": "Untitled project",
+  "footer": {
+    "copyright": "© {{year}} {{holder}}",
+    "license": "License"
+  },
+  "rail": {
+    "label": "Home sections",
+    "projects": "Projects",
+    "providers": "AI providers",
+    "skills": "Skills",
+    "servers": "MCP servers",
+    "mcpMode": "MCP mode",
+    "settings": "Settings",
+    "about": "About"
+  },
+  "overview": {
+    "label": "Overview",
+    "projects": "Projects",
+    "projectsDetail": "Recent project files",
+    "model": "Chat model",
+    "firstModel": "First enabled model",
+    "noModel": "Not set",
+    "modelDetail": "{{providers}} · {{models}}",
+    "providerCount_one": "{{count}} provider",
+    "providerCount_other": "{{count}} providers",
+    "modelCount_one": "{{count}} model",
+    "modelCount_other": "{{count}} models",
+    "addProvider": "Add a provider to chat",
+    "servers": "MCP servers",
+    "onByDefault_one": "{{count}} on by default",
+    "onByDefault_other": "{{count}} on by default",
+    "mcpMode": "MCP mode",
+    "on": "On",
+    "off": "Off",
+    "mcpModeOff": "No client access",
+    "mcpModePort": "Port {{port}}"
+  },
+  "shell": {
+    "pages": {
+      "providers": {
+        "title": "AI providers",
+        "description": "Connect model providers and choose which models the assistant can use."
+      },
+      "mcp": {
+        "title": "MCP server",
+        "description": "Let external MCP clients drive NoSVG through the local server."
+      },
+      "project": {
+        "title": "Project",
+        "description": "What this .nosvg file carries for its artwork: its name, the size new frames start with, draw order slots and reference images."
+      },
+      "agent": {
+        "title": "Agent",
+        "description": "How the assistant works in this project: instructions sent every turn, skills, remote MCP servers and what it currently sees."
+      },
+      "skills": {
+        "title": "Skills",
+        "description": "Reusable instructions every project can switch on; the assistant loads one when it is relevant."
+      },
+      "mcpServers": {
+        "title": "MCP servers",
+        "description": "Remote MCP servers whose tools the assistant may call; each project chooses which ones it uses."
+      },
+      "files": {
+        "title": "Files",
+        "description": "Pictures and documents kept inside the project. Drop, paste or add them, place them on the canvas or mention them in chat."
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "How NoSVG looks, what it tells you about, experiments and support diagnostics."
+      },
+      "about": {
+        "title": "About NoSVG",
+        "description": "An AI-first SVG generator and editor: you work with semantic layers, parameters and chat, the agent edits the artwork through precise tools."
+      }
+    }
+  }
+}

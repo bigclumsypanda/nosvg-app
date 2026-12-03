@@ -1,0 +1,38 @@
+# Agent configuration and vendored skills.
+.agents
+.claude
+AGENTS.md
+CLAUDE.md
+opencode.json
+opencode.jsonc
+.mcp.json
+
+# Generated / vendored.
+node_modules
+src/Views/Components/Vendor
+dist
+src-tauri/target
+src-tauri/gen
+pnpm-lock.yaml
+coverage
+
+# Raw render fixtures are intentionally authored as XML for review.
+fixtures/rendering/*.svg
+
+# Engine traces written by the vectorization evaluation (compared as JSON values).
+fixtures/vectorize/traces
+
+# Legal texts are hand-authored plain text with intentional line wrapping.
+LICENSE.txt
+THIRD_PARTY_NOTICES.txt
+
+# TS/JS is formatted by dprint (dprint.json).
+*.ts
+*.tsx
+*.mts
+*.cts
+*.js
+*.jsx
+*.mjs
+*.cjs
+

@@ -1,0 +1,378 @@
+name: release
+
+# Tag v* builds Windows, macOS and Linux installers into a draft release, then publishes it with latest.json.
+# Secrets: TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD (required); OS code signing (optional).
+
+on:
+  push:
+    tags:
+      - "v*"
+      - "app-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build, for example v0.1.0
+        required: true
+        type: string
+      platforms:
+        description: Platforms to build, comma-separated
+        required: true
+        default: Windows,macOS,Linux
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  RELEASE_REPO: ${{ github.repository }}
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  quality:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 11.15.1
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm check
+
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+
+      - run: pnpm release:verify --tag "$RELEASE_TAG"
+
+  create-release:
+    needs: quality
+    permissions:
+      contents: write
+    runs-on: ubuntu-22.04
+    outputs:
+      id: ${{ steps.draft.outputs.id }}
+      matrix: ${{ steps.platforms.outputs.matrix }}
+      asset-pattern: ${{ steps.naming.outputs.asset-pattern }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Name the release after the version and product stage
+        id: naming
+        env:
+          TAG: ${{ env.RELEASE_TAG }}
+        run: |
+          VERSION=${TAG#app-}
+          VERSION=${VERSION#v}
+          STAGE=$(sed -n 's/^export const APP_VERSION_STAGE = "\(.*\)";$/\1/p' src/Shared/Lib/Config/AppVersionStage.ts)
+          if [ -n "$STAGE" ]; then
+            echo "title=NoSVG $VERSION $STAGE" >> "$GITHUB_OUTPUT"
+            echo "asset-pattern=[name]_[version]_${STAGE}_[arch][setup][ext]" >> "$GITHUB_OUTPUT"
+          else
+            echo "title=NoSVG $VERSION" >> "$GITHUB_OUTPUT"
+            echo "asset-pattern=[name]_[version]_[arch][setup][ext]" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Choose the platforms to build
+        id: platforms
+        env:
+          SELECTED: ${{ inputs.platforms || 'Windows,macOS,Linux' }}
+        run: |
+          ALL='[
+            {"os": "windows-latest", "platform": "Windows", "args": "--bundles nsis"},
+            {"os": "macos-latest", "platform": "macOS", "args": ""},
+            {"os": "ubuntu-22.04", "platform": "Linux", "args": ""}
+          ]'
+          MATRIX=$(jq -c --arg selected "$SELECTED" '
+            ($selected | ascii_downcase | gsub(" "; "") | split(",")) as $wanted
+            | {include: [.[] | select((.platform | ascii_downcase) as $name | $wanted | index($name))]}
+          ' <<< "$ALL")
+          if [ "$(jq '.include | length' <<< "$MATRIX")" = "0" ]; then
+            echo "::error::No known platform in '$SELECTED' (use Windows, macOS, Linux)."
+            exit 1
+          fi
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+
+      - name: Read release notes from the tag message
+        env:
+          TAG: ${{ env.RELEASE_TAG }}
+        run: |
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          NOTES=$(git tag -l --format='%(contents)' "$TAG")
+          if [ -z "$NOTES" ] || [ "$(git cat-file -t "$TAG")" != "tag" ]; then
+            NOTES="Installers for Windows, macOS and Linux are attached below. See the README for installation and first-launch notes."
+          fi
+          printf '%s\n' "$NOTES" > release-notes.md
+
+      - name: Create or reuse the draft release
+        id: draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ env.RELEASE_TAG }}
+          TITLE: ${{ steps.naming.outputs.title }}
+        run: |
+          if gh api "repos/$RELEASE_REPO/releases/tags/$TAG" > /dev/null 2>&1; then
+            echo "::error::$TAG is already published in $RELEASE_REPO."
+            exit 1
+          fi
+          ID=$(gh api --paginate "repos/$RELEASE_REPO/releases" --jq ".[] | select(.draft and .tag_name == \"$TAG\") | .id" | head -n 1)
+          if [ -z "$ID" ]; then
+            ID=$(gh api -X POST "repos/$RELEASE_REPO/releases" \
+              -f tag_name="$TAG" \
+              -f name="$TITLE" \
+              -F body=@release-notes.md \
+              -F draft=true \
+              --jq .id)
+          fi
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: create-release
+    permissions:
+      contents: write
+    env:
+      HAS_APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE != '' }}
+      HAS_WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE != '' }}
+      HAS_APPIMAGE_KEY: ${{ secrets.APPIMAGE_GPG_KEY != '' }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.create-release.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 11.15.1
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install Linux build dependencies
+        if: matrix.platform == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Fetch AppImage tooling
+        if: matrix.platform == 'Linux'
+        run: |
+          CACHE="$HOME/.cache/tauri"
+          mkdir -p "$CACHE"
+          fetch() {
+            curl --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 10 -o "$CACHE/$1" "$2"
+            chmod +x "$CACHE/$1"
+          }
+          fetch AppRun-x86_64 https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-x86_64
+          fetch linuxdeploy-x86_64.AppImage https://github.com/tauri-apps/binary-releases/releases/download/linuxdeploy/linuxdeploy-x86_64.AppImage
+          fetch linuxdeploy-plugin-gtk.sh https://raw.githubusercontent.com/tauri-apps/linuxdeploy-plugin-gtk/master/linuxdeploy-plugin-gtk.sh
+          fetch linuxdeploy-plugin-gstreamer.sh https://raw.githubusercontent.com/tauri-apps/linuxdeploy-plugin-gstreamer/master/linuxdeploy-plugin-gstreamer.sh
+          fetch linuxdeploy-plugin-appimage.AppImage https://github.com/linuxdeploy/linuxdeploy-plugin-appimage/releases/download/continuous/linuxdeploy-plugin-appimage-x86_64.AppImage
+
+      - name: Import Apple Developer certificate
+        if: matrix.platform == 'macOS' && env.HAS_APPLE_CERTIFICATE == 'true'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          echo "$APPLE_CERTIFICATE" | base64 --decode > certificate.p12
+          security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          security set-keychain-settings -t 3600 -u build.keychain
+          security import certificate.p12 -k build.keychain -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" build.keychain
+          CERT_ID=$(security find-identity -v -p codesigning build.keychain | grep "Developer ID Application" | awk -F'"' '{print $2}' | head -n 1)
+          if [ -z "$CERT_ID" ]; then
+            echo "::error::No Developer ID Application identity found in the imported certificate."
+            exit 1
+          fi
+          rm certificate.p12
+          {
+            echo "APPLE_SIGNING_IDENTITY=$CERT_ID"
+            echo "APPLE_CERTIFICATE=$APPLE_CERTIFICATE"
+            echo "APPLE_CERTIFICATE_PASSWORD=$APPLE_CERTIFICATE_PASSWORD"
+            echo "APPLE_ID=$APPLE_ID"
+            echo "APPLE_PASSWORD=$APPLE_PASSWORD"
+            echo "APPLE_TEAM_ID=$APPLE_TEAM_ID"
+          } >> "$GITHUB_ENV"
+
+      - name: Import AppImage signing key
+        if: matrix.platform == 'Linux' && env.HAS_APPIMAGE_KEY == 'true'
+        env:
+          APPIMAGE_GPG_KEY: ${{ secrets.APPIMAGE_GPG_KEY }}
+          APPIMAGE_GPG_PASSPHRASE: ${{ secrets.APPIMAGE_GPG_PASSPHRASE }}
+        run: |
+          echo "$APPIMAGE_GPG_KEY" | gpg --batch --import
+          KEY_ID=$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/ {print $5; exit}')
+          {
+            echo "NOSVG_SIGN=1"
+            echo "NOSVG_SIGN_KEY=$KEY_ID"
+            echo "LDAI_SIGN=1"
+            echo "LDAI_SIGN_KEY=$KEY_ID"
+            echo "APPIMAGETOOL_SIGN_PASSPHRASE=$APPIMAGE_GPG_PASSPHRASE"
+            echo "APPIMAGETOOL_FORCE_SIGN=1"
+          } >> "$GITHUB_ENV"
+
+      - name: Prepare Windows signing
+        if: matrix.platform == 'Windows' && env.HAS_WINDOWS_CERTIFICATE == 'true'
+        shell: bash
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+          WINDOWS_CERTIFICATE_THUMBPRINT: ${{ secrets.WINDOWS_CERTIFICATE_THUMBPRINT }}
+        run: |
+          {
+            echo "WINDOWS_CERTIFICATE=$WINDOWS_CERTIFICATE"
+            echo "WINDOWS_CERTIFICATE_PASSWORD=$WINDOWS_CERTIFICATE_PASSWORD"
+            if [ -n "$WINDOWS_CERTIFICATE_THUMBPRINT" ]; then
+              echo "WINDOWS_CERTIFICATE_THUMBPRINT=$WINDOWS_CERTIFICATE_THUMBPRINT"
+            fi
+          } >> "$GITHUB_ENV"
+
+      # An empty signing variable counts as a signing request, so absent secrets must leave it undefined.
+      - name: Verify release inputs
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: pnpm release:verify --tag "${{ env.RELEASE_TAG }}" --platform "${{ matrix.platform }}" --check-signing
+
+      - name: Build and upload to the draft release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          releaseId: ${{ needs.create-release.outputs.id }}
+          assetNamePattern: ${{ needs.create-release.outputs.asset-pattern }}
+          tauriScript: pnpm
+          args: ${{ matrix.args }}
+          includeUpdaterJson: false
+
+      - name: Verify Windows signatures
+        if: matrix.platform == 'Windows' && env.HAS_WINDOWS_CERTIFICATE == 'true'
+        shell: pwsh
+        run: |
+          $artifacts = Get-ChildItem src-tauri/target/release/bundle -Recurse -Include *.exe, *.msi
+          if ($artifacts.Count -eq 0) {
+            Write-Error "No Windows installer artifacts found."
+            exit 1
+          }
+          $signtool = Get-Command signtool.exe -ErrorAction Stop
+          foreach ($artifact in $artifacts) {
+            & $signtool.Source verify /pa /v $artifact.FullName
+            if ($LASTEXITCODE -ne 0) {
+              Write-Error "Unsigned artifact: $($artifact.FullName)"
+              exit 1
+            }
+          }
+
+      - name: Validate macOS notarization
+        if: matrix.platform == 'macOS' && env.APPLE_SIGNING_IDENTITY != ''
+        run: |
+          DMG=$(find src-tauri/target/release/bundle/dmg -name '*.dmg' | head -n 1)
+          if [ -z "$DMG" ]; then
+            echo "::error::No macOS DMG artifact found."
+            exit 1
+          fi
+          xcrun stapler validate "$DMG"
+
+      - name: Keep the AppImage public key for the release
+        if: matrix.platform == 'Linux' && env.NOSVG_SIGN == '1'
+        run: |
+          mkdir -p appimage-key
+          gpg --armor --export "$NOSVG_SIGN_KEY" > appimage-key/APPIMAGE_PUBLIC_KEY.asc
+          gpg --fingerprint "$NOSVG_SIGN_KEY" > appimage-key/APPIMAGE_KEY_FINGERPRINT.txt
+
+      - uses: actions/upload-artifact@v6
+        if: matrix.platform == 'Linux' && env.NOSVG_SIGN == '1'
+        with:
+          name: appimage-key
+          path: appimage-key
+
+  publish:
+    needs: [create-release, build]
+    permissions:
+      contents: write
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: appimage-key
+          path: extra-assets
+
+      - name: Add the update manifest, checksums and notices, then publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_ID: ${{ needs.create-release.outputs.id }}
+        run: |
+          upload() {
+            NAME=$(basename "$1")
+            EXISTING=$(gh api --paginate "repos/$RELEASE_REPO/releases/$RELEASE_ID/assets" --jq ".[] | select(.name == \"$NAME\") | .id")
+            if [ -n "$EXISTING" ]; then
+              gh api -X DELETE "repos/$RELEASE_REPO/releases/assets/$EXISTING"
+            fi
+            curl --fail --silent --show-error -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              --data-binary "@$1" \
+              "https://uploads.github.com/repos/$RELEASE_REPO/releases/$RELEASE_ID/assets?name=$NAME" > /dev/null
+          }
+
+          mkdir -p extra-assets downloaded
+          cp THIRD_PARTY_NOTICES.txt extra-assets/
+          for file in extra-assets/*; do
+            upload "$file"
+          done
+
+          gh api --paginate "repos/$RELEASE_REPO/releases/$RELEASE_ID/assets" --jq '.[] | "\(.id) \(.name)"' |
+            while read -r ASSET_ID NAME; do
+              if [ "$NAME" = "SHA256SUMS" ]; then
+                continue
+              fi
+              gh api -H "Accept: application/octet-stream" "repos/$RELEASE_REPO/releases/assets/$ASSET_ID" > "downloaded/$NAME"
+            done
+
+          gh api "repos/$RELEASE_REPO/releases/$RELEASE_ID" --jq .body > release-notes.md
+          node scripts/write-updater-manifest.mjs downloaded --tag "$RELEASE_TAG" --notes release-notes.md
+          upload downloaded/latest.json
+
+          node scripts/write-checksums.mjs downloaded
+          upload downloaded/SHA256SUMS
+
+          gh api -X PATCH "repos/$RELEASE_REPO/releases/$RELEASE_ID" -F draft=false -f make_latest=true > /dev/null

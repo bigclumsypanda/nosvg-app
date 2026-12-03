@@ -1,0 +1,1 @@
+export const PI_CREDENTIAL_STORE_MAX_ATTEMPTS = 5;

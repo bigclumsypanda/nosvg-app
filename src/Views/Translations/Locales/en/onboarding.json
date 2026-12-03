@@ -1,0 +1,136 @@
+{
+  "dialog": {
+    "title": "Welcome to NoSVG",
+    "description": "A short tour of how NoSVG works, in eight steps.",
+    "steps": "Tour steps",
+    "step": "Step {{current}} of {{total}}",
+    "goTo": "Step {{index}}: {{title}}",
+    "skip": "Skip tour",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Get started",
+    "screenshot": "Screenshot of NoSVG: {{title}}",
+    "stepRole": "step"
+  },
+  "slides": {
+    "welcome": {
+      "eyebrow": "About a minute",
+      "title": "Describe it, get a layered SVG",
+      "body": "Tell the agent what you need — a game sprite, an icon, a character, a poster. It draws clean SVG built from named layers with their own controls, transparent unless you ask for a background. Every layer stays yours to change.",
+      "art": {
+        "prompt": "A top-down race car for my racing game, with parts I can recolor",
+        "layers": "Layers",
+        "frame": "Car / Race 07",
+        "factSvg": "Clean SVG",
+        "factLayers": "7 named layers",
+        "factControls": "8 controls",
+        "factTransparent": "Transparent"
+      }
+    },
+    "connectAi": {
+      "eyebrow": "For the built-in chat",
+      "title": "Connect an AI model",
+      "body": "The chat inside NoSVG talks to a model of your choice: OpenAI, Anthropic, Google, any OpenAI-compatible service or a model running on your own computer. In a project, open the Providers tab.",
+      "points": {
+        "p1": "Add a provider: a hosted service, an OpenAI-compatible endpoint or a local one.",
+        "p2": "Keys are kept in the system's secure store, never in project files.",
+        "p3": "Choose the model every new chat starts with."
+      }
+    },
+    "mcp": {
+      "eyebrow": "Or bring your own agent",
+      "title": "Connect your agent over MCP",
+      "body": "NoSVG runs a local MCP server. Connect Claude Code, Codex or any MCP client and it draws in the open project with the same tools as the built-in chat; every change lands in your Undo history.",
+      "points": {
+        "p1": "Open the MCP server tab, or press MCP mode in the chat header.",
+        "p2": "Start the server; it can start with NoSVG every time.",
+        "p3": "Copy the ready line for Claude Code or Codex into your terminal."
+      }
+    },
+    "assistant": {
+      "eyebrow": "The agent",
+      "title": "Talk it through",
+      "body": "Ask for a whole scene or one small change. The agent reads the frame, edits only the layers it needs and renders the result to check its work.",
+      "points": {
+        "p1": "Type @ to point at a frame, layer or file, or attach pictures and documents.",
+        "p2": "Each change the agent makes is one Undo step, with Undo on its card in the chat.",
+        "p3": "Pick the model and its reasoning level under the message box."
+      },
+      "art": {
+        "user": "Draw a cozy cabin with a door that can open",
+        "reply": "Done — Walls, Roof and a Door with open and closed states, plus color controls for each part.",
+        "toolCreate": "create_layer · Door",
+        "toolRender": "render_layer · document",
+        "composer": "Describe the asset or change…"
+      }
+    },
+    "editor": {
+      "eyebrow": "The editor",
+      "title": "Packs, frames and layers",
+      "body": "A project holds packs; a pack is a canvas of frames, and every frame is an SVG asset of its own. Only the active pack is edited.",
+      "points": {
+        "p1": "Packs: independent workspaces, such as one per game level or vehicle set.",
+        "p2": "Layers: each frame's named parts, down to the doors, glass and wheels of a car.",
+        "p3": "The canvas: the pack's frames side by side, ready to select and move.",
+        "p4": "The Inspector: the selection's controls — colors, glass opacity, parts that can come off."
+      }
+    },
+    "parameters": {
+      "eyebrow": "Fine-tuning",
+      "title": "Change it without asking again",
+      "body": "The agent gives each part a few controls — colors, sizes, show or hide, text. Drag them in the Inspector and the artwork follows at once.",
+      "points": {
+        "p1": "Sorting layers decide what paints in front, like in game engines, while the tree stays organized by meaning.",
+        "p2": "Drawing mode edits a layer by hand with brushes, pens and shapes.",
+        "p3": "Export a frame or a selection as SVG, PNG, PSD, OpenRaster or Aseprite."
+      },
+      "art": {
+        "title": "Semantic parameters"
+      }
+    },
+    "library": {
+      "eyebrow": "Your material",
+      "title": "Files, references and skills",
+      "body": "What you add to a project is shared with the agent, so it works from your own material and rules.",
+      "points": {
+        "p1": "The Files tab keeps pictures and documents inside the project; type @ to mention one in the chat.",
+        "p2": "The Project tab keeps reference images; the Agent tab holds project instructions, skills and the project's own MCP servers.",
+        "p3": "Outline tracing (switched on in the Agent tab) turns a picture's dark lines into editable layers that keep its form."
+      },
+      "art": {
+        "files": "Project files",
+        "filesHint": "Pictures, SVG, PDF and text",
+        "references": "References",
+        "referencesHint": "Style, palette, characters",
+        "skills": "Skills",
+        "skillsHint": "Instructions the agent loads when needed",
+        "vectorize": "Outline tracing",
+        "vectorizeHint": "A picture's exact form as layers"
+      }
+    },
+    "ready": {
+      "eyebrow": "Ready",
+      "title": "Start your first project",
+      "body": "A project is one portable .nosvg file with its packs, frames, files and chats — ready to export as sprites.",
+      "points": {
+        "p1": "Undo and Redo cover every change, yours and the agent's.",
+        "p2": "Unsaved work comes back after a crash.",
+        "p3": "Open this tour again any time from Home, Settings or the signpost in a project's title bar."
+      },
+      "art": {
+        "file": "my-racing-game.nosvg",
+        "summary": "Race pack · 3 frames",
+        "saved": "Saved",
+        "history": "History",
+        "steps": {
+          "drew": "Drew Race Car",
+          "recolor": "Body color → teal",
+          "cone": "Added Cone"
+        },
+        "agent": "Agent",
+        "you": "You",
+        "recovery": "Unsaved work is kept for recovery"
+      }
+    }
+  }
+}

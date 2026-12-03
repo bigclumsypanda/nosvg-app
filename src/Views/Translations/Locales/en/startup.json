@@ -1,0 +1,14 @@
+{
+  "loading": "Starting NoSVG",
+  "loadingDetail": "Initializing the native application services.",
+  "failed": "Startup failed",
+  "retry": "Retry",
+  "details": "Details",
+  "errors": {
+    "unknown": "The startup service reported an unknown failure.",
+    "native": {
+      "unavailable": "The native startup service could not be reached.",
+      "health_failed": "One or more native startup checks failed."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+export const CANVAS_RENDER_CONFIG = Object.freeze({
+  checkerCellWorldPx: 16,
+  labelFont: "11px system-ui, -apple-system, sans-serif",
+  labelHeight: 22,
+  labelGap: 4,
+  labelPaddingX: 8,
+  labelRadius: 5,
+  labelWidthCacheLimit: 2000,
+  handleSize: 8,
+  badgeFont: "11px system-ui, -apple-system, sans-serif",
+  badgeHeight: 18,
+  badgeGap: 6,
+  badgePaddingX: 6,
+  gapTickPx: 4,
+  warmupSliceMs: 8,
+});

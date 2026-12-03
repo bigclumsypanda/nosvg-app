@@ -1,0 +1,9 @@
+export const XAI_CLIENT_ID = "b1a00492-073a-47ea-816f-4c329264a828";
+export const XAI_SCOPE = "openid profile email offline_access grok-cli:access api:access";
+export const XAI_DEVICE_CODE_URL = "https://auth.x.ai/oauth2/device/code";
+export const XAI_TOKEN_URL = "https://auth.x.ai/oauth2/token";
+export const XAI_REFERRER = "pi";
+export const XAI_DEFAULT_POLL_SECONDS = 5;
+export const XAI_SLOW_DOWN_SECONDS = 5;
+export const XAI_DEFAULT_TOKEN_SECONDS = 3600;
+export const XAI_API_HOST = "api.x.ai";

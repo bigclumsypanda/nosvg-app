@@ -1,0 +1,1 @@
+export const PROJECT_SWITCHER_RECENT_LIMIT = 6;

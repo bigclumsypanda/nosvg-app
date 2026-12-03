@@ -1,0 +1,1 @@
+export const MAX_MENTION_SUGGESTIONS = 3;

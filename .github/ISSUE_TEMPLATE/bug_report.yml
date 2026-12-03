@@ -1,0 +1,66 @@
+name: Bug report
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a project…
+        2. Ask the agent to…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: NoSVG version
+      description: Shown in About.
+      placeholder: 0.5.0 Beta
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Canvas and editing
+        - Layers, groups and parameters
+        - The agent and its tools
+        - MCP mode
+        - Projects, files and saving
+        - Import and export
+        - Settings and providers
+        - Installer or updates
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: AI provider and model
+      description: Without any keys.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: About → Error log helps. Remove anything private first.

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" width="512" height="384">
+  <defs>
+    <linearGradient id="medium-background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="medium-accent-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <clipPath id="medium-clip"><rect x="18" y="18" width="476" height="348" rx="24"/></clipPath>
+    <mask id="medium-mask">
+      <rect width="512" height="384" fill="white"/>
+      <rect x="238" y="158" width="36" height="68" rx="18" fill="black"/>
+    </mask>
+    <filter id="medium-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <g data-nosvg-id="medium-dashboard" id="medium-dashboard" transform="translate(4 4)" clip-path="url(#medium-clip)" mask="url(#medium-mask)">
+    <rect width="504" height="376" fill="url(#medium-background)"/>
+    <circle cx="82" cy="52" r="72" fill="#38bdf8" opacity="0.16" filter="url(#medium-shadow)"/>
+    <circle cx="432" cy="326" r="86" fill="#c084fc" opacity="0.16" filter="url(#medium-shadow)"/>
+    <g data-nosvg-id="medium-panel-left" id="medium-panel-left" transform="translate(28 72) rotate(-2 110 105)">
+      <rect x="0" y="0" width="220" height="210" rx="16" fill="#111827" opacity="0.88"/>
+      <rect x="18" y="18" width="184" height="12" rx="6" fill="#334155"/>
+      <rect x="18" y="52" width="82" height="104" rx="12" fill="url(#medium-accent-gradient)"/>
+      <rect x="116" y="52" width="86" height="12" rx="6" fill="#475569"/>
+      <rect x="116" y="78" width="66" height="12" rx="6" fill="#334155"/>
+      <rect x="116" y="104" width="78" height="12" rx="6" fill="#334155"/>
+      <path d="M22 184 C64 150 76 170 108 144 S158 128 198 154" fill="none" stroke="#67e8f9" stroke-width="4"/>
+    </g>
+    <g data-nosvg-id="medium-panel-right" id="medium-panel-right" transform="translate(264 82) rotate(3 110 95) scale(0.95)">
+      <rect x="0" y="0" width="220" height="190" rx="16" fill="#111827" opacity="0.88"/>
+      <g transform="translate(22 24)">
+        <circle cx="42" cy="42" r="42" fill="none" stroke="#334155" stroke-width="12"/>
+        <path d="M42 0 A42 42 0 1 1 8 66" fill="none" stroke="#a78bfa" stroke-width="12" stroke-linecap="round"/>
+        <text x="42" y="48" text-anchor="middle" font-family="NoSVG-Missing-Font" font-size="17" fill="#f8fafc">78%</text>
+      </g>
+      <g transform="translate(118 24)">
+        <rect x="0" y="0" width="76" height="14" rx="7" fill="#475569"/>
+        <rect x="0" y="30" width="62" height="14" rx="7" fill="#334155"/>
+        <rect x="0" y="60" width="70" height="14" rx="7" fill="#334155"/>
+      </g>
+      <rect x="22" y="132" width="172" height="10" rx="5" fill="#334155"/>
+      <rect x="22" y="154" width="126" height="10" rx="5" fill="#475569"/>
+    </g>
+    <rect data-nosvg-id="medium-accent" id="medium-accent" x="182" y="314" width="148" height="10" rx="5" fill="url(#medium-accent-gradient)"/>
+    <text data-nosvg-id="medium-caption" id="medium-caption" x="256" y="354" text-anchor="middle" font-family="NoSVG-Missing-Font" font-size="16" fill="#e2e8f0">semantic dashboard</text>
+  </g>
+</svg>
